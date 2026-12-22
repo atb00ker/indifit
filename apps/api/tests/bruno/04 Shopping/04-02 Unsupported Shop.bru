@@ -1,0 +1,30 @@
+meta {
+  name: 04-02 Unsupported Shop
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/listings/match
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "url": "https://example.org/noodles",
+    "title": null,
+    "barcode": null
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.field: eq url
+}
+
+docs {
+  **Endpoint:** `POST /api/v1/listings/match`
+
+  **This test verifies:** a page of another site is refused.
+}

@@ -1,0 +1,26 @@
+meta {
+  name: 03-03 Queue Is for Moderators
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/review/submissions
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{personToken}}
+}
+
+assert {
+  res.status: eq 403
+  res.body.code: eq FORBIDDEN
+}
+
+docs {
+  **Endpoint:** `GET /api/v1/review/submissions`
+
+  **This test verifies:** an ordinary account cannot see the review queue.
+}

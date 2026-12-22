@@ -1,0 +1,48 @@
+meta {
+  name: 03-07 Submit Report
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/v1/submissions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{personToken}}
+}
+
+body:json {
+  {
+    "type": "report",
+    "report": {
+      "productId": "{{productId}}",
+      "kind": "test",
+      "verdict": "negative",
+      "title": "Lead above the limit in one batch",
+      "summary": "The laboratory found more lead than allowed.",
+      "publisher": "Example Food Authority",
+      "testedBy": "Example Laboratory",
+      "sample": "Batch 42",
+      "url": "https://example.org/reports/42",
+      "publishedOn": "2026-05-20"
+    }
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.data.status: eq pending
+}
+
+script:post-response {
+  bru.setVar("reportSubmissionId", res.body.data.id);
+}
+
+docs {
+  **Endpoint:** `POST /api/v1/submissions`
+
+  **This test verifies:** a test result needs its original report and waits for review.
+}

@@ -1,0 +1,24 @@
+meta {
+  name: 03-06 Published
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/v1/products/{{productId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.data.revision: eq 1
+  res.body.data.evidence.standing: eq untested
+  res.body.data.guidance.levels: isArray
+}
+
+docs {
+  **Endpoint:** `GET /api/v1/products/{productId}`
+
+  **This test verifies:** the product page grades a packaged food and says that no test is known.
+}

@@ -1,0 +1,31 @@
+meta {
+  name: 04-01 Confirmed Match
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/listings/match
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "url": "https://www.flipkart.com/example-noodles/p/itm123?pid=NDLEXAMPLE0001&affid=someone",
+    "title": null,
+    "barcode": "8901058000290"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.data.confidence: eq confirmed
+  res.body.data.products[0].evidence.standing: eq failed
+}
+
+docs {
+  **Endpoint:** `POST /api/v1/listings/match`
+
+  **This test verifies:** a barcode confirms the product and carries its test result.
+}

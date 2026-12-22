@@ -1,0 +1,32 @@
+meta {
+  name: 03-08 Approve Report
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/v1/review/submissions/{{reportSubmissionId}}/approve
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "note": null
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.data.status: eq approved
+}
+
+docs {
+  **Endpoint:** `POST /api/v1/review/submissions/{reportSubmissionId}/approve`
+
+  **This test verifies:** an approval publishes the report.
+}

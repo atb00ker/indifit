@@ -1,0 +1,31 @@
+meta {
+  name: 04-00 Possible Match
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/listings/match
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "url": "https://www.flipkart.com/example-noodles/p/itm123?pid=NDLEXAMPLE0001&affid=someone",
+    "title": "Example Masala Noodles, 70 g",
+    "barcode": null
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.data.confidence: eq possible
+  res.body.data.retailer: eq flipkart
+}
+
+docs {
+  **Endpoint:** `POST /api/v1/listings/match`
+
+  **This test verifies:** a title alone gives a guess, not a confirmed match.
+}

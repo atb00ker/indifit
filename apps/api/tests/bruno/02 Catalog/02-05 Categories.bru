@@ -1,0 +1,23 @@
+meta {
+  name: 02-05 Categories
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/v1/categories
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.items[0].category: isString
+  res.body.items[0].products: gte 0
+}
+
+docs {
+  **Endpoint:** `GET /api/v1/categories`
+
+  **This test verifies:** categories come with their number of products.
+}

@@ -1,0 +1,153 @@
+fdcId	category	name	aliases
+171688	fruits	Apple	seb, sev
+169910	fruits	Mango	aam, mamidi, manga
+173944	fruits	Banana	kela, vazhai pazham
+169097	fruits	Orange	santra, narangi
+169105	fruits	Mandarin	kinnow, tangerine, santra
+168155	fruits	Lime	nimbu, lemon
+167746	fruits	Lemon	bada nimbu
+169926	fruits	Papaya	papita
+167765	fruits	Watermelon	tarbooz
+169092	fruits	Muskmelon	kharbuja, cantaloupe
+169124	fruits	Pineapple	ananas
+169134	fruits	Pomegranate	anar
+174683	fruits	Grapes	angoor
+173044	fruits	Guava	amrood, peru
+169118	fruits	Pear	nashpati
+169928	fruits	Peach	aadoo
+169949	fruits	Plum	aloo bukhara
+171697	fruits	Apricot	khubani
+167759	fruits	Sapota	chikoo, sapodilla
+168175	fruits	Custard Apple	sitaphal, sharifa, sugar-apple
+174687	fruits	Jackfruit	kathal, chakka
+169086	fruits	Litchi	lychee
+168150	fruits	Jamun	java plum, black plum
+168151	fruits	Ber	jujube, Indian plum
+167763	fruits	Tamarind	imli
+173021	fruits	Fig	anjeer
+169913	fruits	Mulberry	shahtoot
+171715	fruits	Starfruit	kamrakh, carambola
+167762	fruits	Strawberry	
+168153	fruits	Kiwi	kiwifruit
+171719	fruits	Cherry	
+171705	fruits	Avocado	makhanphal, butter fruit
+169108	fruits	Passion Fruit	krishna phal
+167754	fruits	Pomelo	chakotra, pummelo
+171726	fruits	Dates	khajoor
+168165	fruits	Raisins	kishmish
+170457	vegetables	Tomato	tamatar
+170000	vegetables	Onion	pyaz, kanda
+170026	vegetables	Potato	aloo, batata
+170393	vegetables	Carrot	gajar
+168462	vegetables	Spinach	palak
+169986	vegetables	Cauliflower	phool gobhi, gobi
+169975	vegetables	Cabbage	patta gobhi, bandh gobhi
+169228	vegetables	Brinjal	baingan, eggplant, aubergine, vangi
+169260	vegetables	Okra	bhindi, lady finger
+168393	vegetables	Bitter Gourd	karela
+169232	vegetables	Bottle Gourd	lauki, doodhi, ghiya
+168414	vegetables	Ridge Gourd	turai, tori, luffa
+170069	vegetables	Ash Gourd	petha, winter melon
+168448	vegetables	Pumpkin	kaddu
+168409	vegetables	Cucumber	kheera, kakdi
+170427	vegetables	Capsicum, Green	shimla mirch, bell pepper
+170108	vegetables	Capsicum, Red	shimla mirch, bell pepper
+169383	vegetables	Capsicum, Yellow	shimla mirch, bell pepper
+170497	vegetables	Green Chilli	hari mirch
+170419	vegetables	Green Peas	matar
+169961	vegetables	French Beans	farasbi, green beans
+169145	vegetables	Beetroot	chukandar
+168451	vegetables	White Radish	mooli, daikon
+170465	vegetables	Turnip	shalgam
+168482	vegetables	Sweet Potato	shakarkandi
+170071	vegetables	Yam	suran, jimikand
+169308	vegetables	Colocasia	arbi, taro
+168487	vegetables	Colocasia Leaves	arbi ke patte, patra, taro leaves
+169985	vegetables	Tapioca Root	kappa, cassava
+170483	vegetables	Drumstick	moringa, sahjan, murungakkai
+168416	vegetables	Drumstick Leaves	moringa leaves, sahjan patta
+168385	vegetables	Amaranth Leaves	chaulai, lal saag
+169256	vegetables	Mustard Greens	sarson ka saag
+169244	vegetables	Bathua	lambsquarters
+169997	vegetables	Coriander Leaves	dhania patta, cilantro
+169230	vegetables	Garlic	lahsun
+169231	vegetables	Ginger	adrak
+170005	vegetables	Spring Onion	hara pyaz
+169250	vegetables	Lotus Root	kamal kakdi
+169222	vegetables	Yardlong Beans	lobia phali, barbati
+169234	vegetables	Hyacinth Beans	sem, valor
+168405	vegetables	Cowpea Pods	lobia phali
+170402	vegetables	Chayote	chow chow
+169251	vegetables	Button Mushroom	khumbi
+170379	vegetables	Broccoli	hari gobhi
+169998	vegetables	Sweet Corn	makai, bhutta
+169248	vegetables	Lettuce	salad patta
+169988	vegetables	Celery	ajmoda
+170474	vegetables	Malabar Spinach	poi saag, basella
+170456	vegetables	Green Tomato	kachcha tamatar
+169130	vegetables	Plantain, Ripe	pakka kela, nendran
+168215	vegetables	Plantain, Green	kachcha kela, vazhakkai
+169957	vegetables	Moong Sprouts	mung bean sprouts
+170169	fruits	Coconut	nariyal
+170174	beverages	Coconut Water	nariyal pani
+169756	grains	White Rice	chawal, arisi
+169703	grains	Brown Rice	chawal
+168893	grains	Whole Wheat Flour	atta, gehun
+169761	grains	Refined Wheat Flour	maida
+168933	grains	Semolina	sooji, rava
+169716	grains	Sorghum	jowar
+169697	grains	Maize Flour	makki ka atta, corn flour
+169705	grains	Oats, Whole Grain	jai
+170284	grains	Pearl Barley	jau
+169717	grains	Sago, Tapioca Pearls	sabudana
+170286	grains	Buckwheat	kuttu
+172436	pulses	Toor Dal	arhar dal, tur dal, pigeon pea, red gram
+174256	pulses	Moong, Whole	mung bean, green gram, sabut moong
+174259	pulses	Urad, Whole	black gram, sabut urad
+174284	pulses	Masoor Dal	red lentil
+172420	pulses	Lentils, Whole	sabut masoor
+173756	pulses	Chickpeas	chana, chole, kabuli chana, bengal gram
+175193	pulses	Kidney Beans	rajma
+173758	pulses	Black-Eyed Peas	lobia, cowpea, chawli
+172425	pulses	Moth Beans	matki
+172428	pulses	Split Peas	matar dal
+174270	pulses	Soybeans	soya
+172430	nuts-seeds	Peanuts	moongphali, groundnut
+170567	nuts-seeds	Almonds	badam
+170162	nuts-seeds	Cashew Nuts	kaju
+170184	nuts-seeds	Pistachios	pista
+170187	nuts-seeds	Walnuts	akhrot
+170150	nuts-seeds	Sesame Seeds	til
+169414	nuts-seeds	Flaxseed	alsi
+170562	nuts-seeds	Sunflower Seeds	surajmukhi beej
+170556	nuts-seeds	Pumpkin Seeds	kaddu ke beej
+170554	nuts-seeds	Chia Seeds	
+172231	spices	Turmeric	haldi
+170923	spices	Cumin Seeds	jeera
+170922	spices	Coriander Seeds	dhania
+170929	spices	Mustard Seeds	rai, sarson
+171324	spices	Fenugreek Seeds	methi dana
+171323	spices	Fennel Seeds	saunf
+170931	spices	Black Pepper	kali mirch
+170932	spices	Red Chilli Powder	lal mirch
+170919	spices	Cardamom	elaichi
+171321	spices	Cloves	laung
+171320	spices	Cinnamon	dalchini
+171326	spices	Nutmeg	jaiphal
+170934	spices	Saffron	kesar
+171330	spices	Poppy Seeds	khus khus
+170917	spices	Bay Leaf	tej patta
+171280	dairy-eggs	Buffalo Milk	bhains ka doodh
+172217	dairy-eggs	Cow Milk, Whole	gaay ka doodh
+171284	dairy-eggs	Curd	dahi, yogurt
+171287	dairy-eggs	Egg	anda
+171052	meat-fish	Chicken	murgh
+171952	meat-fish	Carp	rohu, katla
+173412	oils-fats	Ghee	butter oil
+172337	oils-fats	Mustard Oil	sarson ka tel
+171410	oils-fats	Groundnut Oil	moongphali ka tel
+171412	oils-fats	Coconut Oil	nariyal tel
+171016	oils-fats	Sesame Oil	til ka tel, gingelly oil
+171411	oils-fats	Soybean Oil	soya tel
+169655	sweets	Sugar	cheeni
+169640	sweets	Honey	shahad

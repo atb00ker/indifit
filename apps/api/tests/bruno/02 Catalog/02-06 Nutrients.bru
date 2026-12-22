@@ -1,0 +1,23 @@
+meta {
+  name: 02-06 Nutrients
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/v1/nutrients
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.items[0].nutrient: eq energy
+  res.body.items[0].unit: eq kcal
+}
+
+docs {
+  **Endpoint:** `GET /api/v1/nutrients`
+
+  **This test verifies:** nutrients come with units, in label order.
+}

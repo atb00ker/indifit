@@ -1,0 +1,59 @@
+meta {
+  name: 03-01 Submit Product
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/submissions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{personToken}}
+}
+
+body:json {
+  {
+    "type": "product",
+    "details": {
+      "kind": "packaged",
+      "category": "noodles-pasta",
+      "name": "Masala Noodles",
+      "brand": "Example",
+      "quantity": "70 g",
+      "barcode": "8901058000290",
+      "description": null,
+      "ingredients": "Wheat flour, palm oil, salt",
+      "nutrition": {
+        "basis": "g",
+        "amounts": {
+          "energy": 427,
+          "fat": 15.7,
+          "saturated-fat": 7.3,
+          "sodium": 1028.6
+        }
+      },
+      "serving": 70,
+      "photoId": null
+    }
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.data.status: eq pending
+  res.body.data.automatic: eq false
+  res.body.data.author.name: eq bala
+}
+
+script:post-response {
+  bru.setVar("submissionId", res.body.data.id);
+}
+
+docs {
+  **Endpoint:** `POST /api/v1/submissions`
+
+  **This test verifies:** a new product waits for review.
+}

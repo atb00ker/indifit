@@ -1,0 +1,22 @@
+meta {
+  name: 03-02 Not Public Yet
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/products?query=masala+noodles
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.total: eq 0
+}
+
+docs {
+  **Endpoint:** `GET /api/v1/products`
+
+  **This test verifies:** a product that waits for review is not in the catalog.
+}
