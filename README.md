@@ -2,7 +2,7 @@
 
 Nutrition, ingredients and independent test results of food sold in India, easy to find before buying. The [requirements](./docs/product/requirements.md) describe the product, and [coverage](./docs/product/coverage.md) says what works today.
 
-The API is ready: a catalog of fresh and packaged food, reports linked to their sources, reviewed contributions and matching of shop pages. The web app is still the page of the [template](https://github.com/atb00ker/template-rust-init).
+The web app searches fresh and packaged food by name, brand or barcode, also with the camera. A product shows its ingredients, nutrition, and tests and news linked to their sources. People send products, corrections and reports, and moderators review them. Browser extensions and the Android app are [open issues](https://github.com/atb00ker/indifit/issues).
 
 ---
 
@@ -25,7 +25,7 @@ make dev            # Postgres, API on :3000 + web on :4000
 
 The API applies pending PostgreSQL migrations before listening. For manual deployment, see [migration settings](./docs/deployment-container.md#migrations).
 
-Open <http://localhost:4000>. The home page calls the API's `/health` endpoint and shows its status. In `local`, the OpenAPI document is at <http://localhost:3000/doc> and Swagger UI at <http://localhost:3000/ui>.
+Open <http://localhost:4000>. Reading needs no account. To become the administrator, open <http://localhost:4000/register> and enter the setup token that the API logs at its first start. In `local`, the OpenAPI document is at <http://localhost:3000/doc> and Swagger UI at <http://localhost:3000/ui>.
 
 Fill the catalog with the fresh foods. [Data sources](./docs/data-sources.md) explains the packaged ones.
 

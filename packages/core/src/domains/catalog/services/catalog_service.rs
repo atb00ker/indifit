@@ -55,6 +55,15 @@ impl CatalogService {
         }
     }
 
+    /// The names of the published products among `ids`.
+    pub async fn names(&self, ids: &[Uuid]) -> DomainResult<HashMap<Uuid, String>> {
+        let products = self.products.list(ids).await?;
+        Ok(products
+            .into_iter()
+            .map(|product| (product.id, product.details.name))
+            .collect())
+    }
+
     /// Searches by name, brand or barcode. A query that is a barcode finds only that product.
     pub async fn search(
         &self,
@@ -108,8 +117,14 @@ impl CatalogService {
         self.page(product).await
     }
 
+    /// Every category with its number of products, also the empty ones.
     pub async fn categories(&self) -> DomainResult<Vec<(Category, u64)>> {
-        self.products.categories().await
+        let counts: HashMap<Category, u64> =
+            self.products.categories().await?.into_iter().collect();
+        Ok(Category::ALL
+            .iter()
+            .map(|category| (*category, counts.get(category).copied().unwrap_or_default()))
+            .collect())
     }
 
     pub async fn revisions(&self, id: Uuid) -> DomainResult<Vec<Revision>> {
@@ -252,6 +267,13 @@ mod tests {
                 .await;
             assert!(refused.is_err(), "{limit} {offset}");
         }
+    }
+
+    #[tokio::test]
+    async fn lists_empty_categories() {
+        let catalog = Arc::new(MemoryCatalog::default());
+        let categories = service(&catalog).categories().await.expect("read");
+        assert_eq!(categories.len(), Category::ALL.len());
     }
 
     #[test]

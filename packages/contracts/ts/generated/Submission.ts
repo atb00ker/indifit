@@ -16,6 +16,10 @@ status: string,
  */
 productId: string | null, 
 /**
+ * `null` for a new product and for one that is hidden.
+ */
+productName: string | null, 
+/**
  * What the moderator tells the author.
  */
 note: string | null, 

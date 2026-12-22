@@ -5,7 +5,16 @@ use crate::domains::catalog::entities::barcode::Barcode;
 use crate::domains::catalog::entities::product::{
     Category, ImportCount, ImportRecord, Kind, Product, Revision, Source,
 };
+use crate::shared::codes::codes;
 use crate::{DomainResult, PaginatedResult, PaginationOptions};
+
+codes! {
+    /// Which published tests a product must have. Outdated ones do not count.
+    TestFilter, "tests" {
+        Any = "any",
+        Failed = "failed",
+    }
+}
 
 /// What a search looks for. Every filter that is set must match.
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
@@ -15,8 +24,7 @@ pub struct ProductFilter {
     pub kind: Option<Kind>,
     pub category: Option<Category>,
     pub source: Option<Source>,
-    /// Only products with a published report.
-    pub reported: bool,
+    pub tests: Option<TestFilter>,
 }
 
 /// Published products. Hidden ones are not found by any method.
@@ -31,7 +39,7 @@ pub trait ProductRepository: Send + Sync {
     async fn get(&self, id: Uuid) -> DomainResult<Option<Product>>;
     async fn list(&self, ids: &[Uuid]) -> DomainResult<Vec<Product>>;
     async fn find(&self, barcode: &Barcode) -> DomainResult<Option<Product>>;
-    /// Products per category.
+    /// Products per category, without the empty ones.
     async fn categories(&self) -> DomainResult<Vec<(Category, u64)>>;
     /// Earlier versions, newest first.
     async fn revisions(&self, id: Uuid) -> DomainResult<Vec<Revision>>;

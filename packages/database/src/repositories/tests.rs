@@ -5,7 +5,7 @@ use indifit_core::{
     Kind, Listing, ListingRepository, Nutrient, Nutrition, Origin, PaginationOptions,
     PhotoRepository, Product, ProductFilter, ProductRepository, Publication, ReportDraft,
     ReportFilter, ReportKind, ReportRepository, Source, Status, SubmissionFilter,
-    SubmissionRepository, Verdict,
+    SubmissionRepository, TestFilter, Verdict,
 };
 use jiff::Timestamp;
 use sqlx::PgPool;
@@ -395,6 +395,16 @@ async fn keeps_outdated_reports_and_removes_retracted_ones(pool: PgPool) {
         kind: Some(ReportKind::Test),
         verdict: Some(Verdict::Negative),
     };
+    let found = async |tests| {
+        let filter = ProductFilter {
+            tests: Some(tests),
+            ..ProductFilter::default()
+        };
+        let found = stores.products.search(&filter, PAGE).await.expect("read");
+        found.total
+    };
+    assert_eq!(found(TestFilter::Any).await, 1);
+    assert_eq!(found(TestFilter::Failed).await, 1);
     let latest = stores.reports.latest(filter, PAGE).await.expect("read");
     assert_eq!(latest.total, 1);
     let id = latest.items[0].id;
@@ -417,6 +427,7 @@ async fn keeps_outdated_reports_and_removes_retracted_ones(pool: PgPool) {
     assert!(stores.reports.outdate(id, reason).await.expect("changed"));
     let reports = stores.reports.list(&[oats.id]).await.expect("read");
     assert_eq!(reports[0].outdated.as_deref(), reason);
+    assert_eq!(found(TestFilter::Any).await, 0);
 
     assert!(stores.reports.retract(id, "Forged").await.expect("changed"));
     assert!(!stores.reports.outdate(id, None).await.expect("answered"));
@@ -428,12 +439,6 @@ async fn keeps_outdated_reports_and_removes_retracted_ones(pool: PgPool) {
             .expect("read")
             .is_empty()
     );
-    let reported = ProductFilter {
-        reported: true,
-        ..ProductFilter::default()
-    };
-    let found = stores.products.search(&reported, PAGE).await.expect("read");
-    assert_eq!(found.total, 0);
 }
 
 #[sqlx::test(migrations = false)]

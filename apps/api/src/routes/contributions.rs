@@ -125,7 +125,9 @@ pub async fn answer(
     submission: indifit_core::Submission,
 ) -> Result<Json<DetailsResponse<Submission>>, HttpError> {
     let names = names(state, submission.author_id).await?;
-    let data = mapping::submission(submission, &names);
+    let product = submission.change.product_id();
+    let products = state.catalog.names(product.as_slice()).await?;
+    let data = mapping::submission(submission, &names, &products);
     Ok(Json(DetailsResponse { data }))
 }
 
@@ -135,11 +137,19 @@ pub async fn list(
 ) -> Result<Json<ListResponse<Submission>>, HttpError> {
     let authors = found.items.iter().filter_map(|item| item.author_id);
     let names = names(state, authors).await?;
+    let mut products: Vec<Uuid> = found
+        .items
+        .iter()
+        .filter_map(|item| item.change.product_id())
+        .collect();
+    products.sort_unstable();
+    products.dedup();
+    let products = state.catalog.names(&products).await?;
     Ok(Json(ListResponse {
         items: found
             .items
             .into_iter()
-            .map(|item| mapping::submission(item, &names))
+            .map(|item| mapping::submission(item, &names, &products))
             .collect(),
         total: found.total,
     }))

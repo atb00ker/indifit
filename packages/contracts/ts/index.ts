@@ -70,6 +70,34 @@ export type { Submission } from "@contracts/generated/Submission";
 export type { Tally } from "@contracts/generated/Tally";
 export type { TrustRequest } from "@contracts/generated/TrustRequest";
 
+export {
+  authRoutes,
+  type EnrollmentResponse,
+  enrollmentBodySchema,
+  hasRole,
+  type InviteUserRequest,
+  newPasswordSchema,
+  type OidcProviderResponse,
+  oidcSessionRequestSchema,
+  opaqueEnrollStartBodySchema,
+  opaqueLoginStartBodySchema,
+  opaquePasswordStartBodySchema,
+  opaqueRegisterStartBodySchema,
+  retryAfterSecs,
+  type SessionResponse,
+  type SetupStatusResponse,
+  type SignInResponse,
+  sessionListBodySchema,
+  setupStatusBodySchema,
+  signInBodySchema,
+  type UpdateUserRequest,
+  USER_ROLES,
+  type UserResponse,
+  type UserRole,
+  userBodySchema,
+  userListBodySchema,
+} from "@rsauth/contracts";
+
 export const REQUEST_ID_HEADER = "X-Request-Id";
 
 export const rootResponseSchema = z.object({
@@ -291,6 +319,7 @@ export const submissionSchema = z.object({
   change: changeSchema,
   status: z.string(),
   productId: id.nullable(),
+  productName: z.string().nullable(),
   note: z.string().nullable(),
   automatic: z.boolean(),
   createdAt: timestamp,

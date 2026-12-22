@@ -85,6 +85,8 @@ pub struct Submission {
     pub status: String,
     /// The product it is about. For a new product, set on approval.
     pub product_id: Option<Uuid>,
+    /// `null` for a new product and for one that is hidden.
+    pub product_name: Option<String>,
     /// What the moderator tells the author.
     pub note: Option<String>,
     /// Published without a review, because the author is trusted.

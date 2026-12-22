@@ -3,7 +3,8 @@ use std::collections::HashMap;
 use async_trait::async_trait;
 use indifit_core::{
     Barcode, Category, Details, DomainResult, ImportCount, ImportRecord, Origin, PaginatedResult,
-    PaginationOptions, Product, ProductFilter, ProductRepository, Revision, Source,
+    PaginationOptions, Product, ProductFilter, ProductRepository, ReportKind, Revision, Source,
+    TestFilter, Verdict,
 };
 use jiff_sqlx::{Timestamp, ToSqlx};
 use sqlx::types::Json;
@@ -231,11 +232,19 @@ fn push_filter(query: &mut QueryBuilder<Postgres>, filter: &ProductFilter, typos
                 .push_bind(value);
         }
     }
-    if filter.reported {
+    if let Some(tests) = filter.tests {
         query.push(
             " AND EXISTS (SELECT 1 FROM reports \
-              WHERE product_id = products.id AND retracted_at IS NULL)",
+              WHERE product_id = products.id AND retracted_at IS NULL \
+              AND outdated_reason IS NULL AND kind = ",
         );
+        query.push_bind(ReportKind::Test.as_str());
+        if tests == TestFilter::Failed {
+            query
+                .push(" AND verdict = ")
+                .push_bind(Verdict::Negative.as_str());
+        }
+        query.push(")");
     }
 }
 

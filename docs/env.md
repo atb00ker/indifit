@@ -64,3 +64,5 @@ rsauth reads the `AUTH_*` variables. Its [reference](https://github.com/atb00ker
 | Variable | Required | Default | Description |
 | --- | --- | --- | --- |
 | `PUBLIC_API_URL` | No | `http://localhost:3000` | Base URL for API requests from the browser (inlined at build time) |
+
+With `oidc`, register `https://<web address>/auth/callback` at the provider as the redirect address of a public client with PKCE. The provider must allow requests from the web app's origin.

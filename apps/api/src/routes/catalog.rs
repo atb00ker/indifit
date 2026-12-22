@@ -40,8 +40,8 @@ pub struct ProductQuery {
     kind: Option<String>,
     category: Option<String>,
     source: Option<String>,
-    /// `true` for only products with a test or news item.
-    reported: Option<bool>,
+    /// `any` for only products with a test, `failed` for those that failed one.
+    tests: Option<String>,
     limit: Option<u32>,
     offset: Option<u32>,
 }
@@ -65,7 +65,7 @@ pub async fn search_products(
         kind: code(query.kind.as_deref())?,
         category: code(query.category.as_deref())?,
         source: code(query.source.as_deref())?,
-        reported: query.reported.unwrap_or_default(),
+        tests: code(query.tests.as_deref())?,
     };
     let found = state
         .catalog

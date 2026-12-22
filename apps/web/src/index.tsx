@@ -1,24 +1,33 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ApiError } from "@web/api/client";
 import { ErrorBoundary } from "@web/components/Error/ErrorBoundary";
-import { Layout } from "@web/components/Layout/Base";
-import { DefaultLoading } from "@web/components/Suspense/DefaultLoading";
 import { AppRouter } from "@web/routes";
-import React, { Suspense } from "react";
+import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+      // A refusal stays one. Only a lost connection or a broken server is worth another try.
+      retry: (failures, error) =>
+        failures < 1 && error instanceof ApiError && (error.status === 0 || error.status >= 500),
+    },
+  },
+});
 
 const container = document.getElementById("root");
 if (container) {
   ReactDOM.createRoot(container).render(
     <React.StrictMode>
-      <BrowserRouter>
-        <ErrorBoundary>
-          <Layout>
-            <Suspense fallback={<DefaultLoading />}>
-              <AppRouter />
-            </Suspense>
-          </Layout>
-        </ErrorBoundary>
-      </BrowserRouter>
+      <QueryClientProvider client={queryClient}>
+        <BrowserRouter>
+          <ErrorBoundary>
+            <AppRouter />
+          </ErrorBoundary>
+        </BrowserRouter>
+      </QueryClientProvider>
     </React.StrictMode>
   );
 }
