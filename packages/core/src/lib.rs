@@ -19,7 +19,7 @@ pub use crate::domains::catalog::entities::nutrition::{Basis, Nutrient, Nutritio
 pub use crate::domains::catalog::entities::product::{
     Category, Details, ImportCount, ImportRecord, Kind, Origin, Product, Revision, Source,
 };
-pub use crate::domains::catalog::repositories::{ProductFilter, ProductRepository};
+pub use crate::domains::catalog::repositories::{ProductFilter, ProductRepository, TestFilter};
 pub use crate::domains::catalog::services::catalog_service::{
     CatalogService, ProductEntry, ProductPage,
 };

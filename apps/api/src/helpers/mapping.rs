@@ -352,8 +352,14 @@ fn change(change: Change) -> contracts::Change {
     }
 }
 
-pub fn submission(submission: Submission, names: &HashMap<Uuid, String>) -> contracts::Submission {
+pub fn submission(
+    submission: Submission,
+    names: &HashMap<Uuid, String>,
+    products: &HashMap<Uuid, String>,
+) -> contracts::Submission {
+    let product = submission.change.product_id();
     contracts::Submission {
+        product_name: product.and_then(|id| products.get(&id).cloned()),
         id: submission.id,
         author: submission.author_id.map(|id| person(id, names)),
         change: change(submission.change),

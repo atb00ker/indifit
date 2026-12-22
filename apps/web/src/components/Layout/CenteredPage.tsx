@@ -1,14 +1,16 @@
-import type { FC, ReactNode } from "react";
+import type { ReactNode } from "react";
 
-type CenteredPageProps = {
+/** A message or a small form in the middle of the page. */
+export function CenteredPage({
+  children,
+  className = "text-center",
+}: {
   children: ReactNode;
-  innerClassName?: string;
-};
-
-export const CenteredPage: FC<CenteredPageProps> = ({ children, innerClassName }) => {
+  className?: string;
+}) {
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className={`w-full max-w-md text-center ${innerClassName ?? ""}`}>{children}</div>
+    <div className="page flex min-h-[70vh] items-center justify-center py-10">
+      <div className={`w-full max-w-md ${className}`}>{children}</div>
     </div>
   );
-};
+}

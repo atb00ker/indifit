@@ -11,20 +11,29 @@
     "check": "pnpm type-check && biome check .",
     "check:fix": "biome check --write .",
     "type-check": "tsc --noEmit",
-    "format": "biome format --write ."
+    "format": "biome format --write .",
+    "test": "rstest run"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/archivo-narrow": "^5.3.1",
     "@indifit/contracts": "workspace:*",
+    "@serenity-kit/opaque": "^1.1.0",
     "@tailwindcss/postcss": "^4.3.5",
+    "@tanstack/react-query": "^5.108.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0",
     "react-router-dom": "^7.18.7",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7",
+    "zxing-wasm": "^3.1.9"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
     "@rsbuild/core": "^2.3.8",
     "@rsbuild/plugin-react": "^2.1.1",
+    "@rstest/core": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

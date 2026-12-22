@@ -206,6 +206,7 @@ async fn publishes_reviewed_contributions(pool: PgPool) {
         "publishedOn": "2026-05-20",
     }});
     let reported = api.submit(&person, report).await;
+    assert_eq!(reported.body["data"]["productName"], "Masala Noodles");
     let page = format!("/api/v1/products/{product}");
     let before = api.public(&page).await.body;
     assert_eq!(before["data"]["evidence"]["standing"], "untested");
@@ -217,6 +218,8 @@ async fn publishes_reviewed_contributions(pool: PgPool) {
     assert!(levels.expect("levels").contains(&json!({
         "nutrient": "saturated-fat", "level": "high"
     })));
+    let failed = api.public("/api/v1/products?tests=failed").await.body;
+    assert_eq!(failed["items"][0]["id"], product);
     let feed = api.public("/api/v1/reports?verdict=negative").await.body;
     assert_eq!(feed["items"][0]["productName"], "Masala Noodles");
 }
