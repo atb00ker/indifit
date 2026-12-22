@@ -1,0 +1,32 @@
+meta {
+  name: 03-10 Reject Needs a Reason
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/v1/review/submissions/{{submissionId}}/reject
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "note": ""
+  }
+}
+
+assert {
+  res.status: eq 400
+  res.body.field: eq note
+}
+
+docs {
+  **Endpoint:** `POST /api/v1/review/submissions/{submissionId}/reject`
+
+  **This test verifies:** a rejection tells the author why.
+}

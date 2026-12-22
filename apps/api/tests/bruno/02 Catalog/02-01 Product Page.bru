@@ -1,0 +1,25 @@
+meta {
+  name: 02-01 Product Page
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/products/{{freshId}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.data.details.nutrition.amounts.energy: isNumber
+  res.body.data.guidance.dailyShares: isArray
+  res.body.data.guidance.levels: isEmpty
+  res.body.data.origin.source: eq usda
+}
+
+docs {
+  **Endpoint:** `GET /api/v1/products/{freshId}`
+
+  **This test verifies:** the product page has its nutrients, daily shares and source.
+}

@@ -1,0 +1,27 @@
+meta {
+  name: 03-04 Queue
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/review/submissions
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.total: eq 1
+  res.body.items[0].id: eq {{submissionId}}
+}
+
+docs {
+  **Endpoint:** `GET /api/v1/review/submissions`
+
+  **This test verifies:** the queue shows the submission to a moderator.
+}

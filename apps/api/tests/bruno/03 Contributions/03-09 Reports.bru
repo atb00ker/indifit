@@ -1,0 +1,23 @@
+meta {
+  name: 03-09 Reports
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/v1/reports?kind=test&verdict=negative
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.items[0].productId: eq {{productId}}
+  res.body.items[0].report.url: eq https://example.org/reports/42
+}
+
+docs {
+  **Endpoint:** `GET /api/v1/reports`
+
+  **This test verifies:** the feed shows the report with its product and source.
+}

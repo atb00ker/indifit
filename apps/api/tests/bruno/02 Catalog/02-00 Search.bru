@@ -1,0 +1,29 @@
+meta {
+  name: 02-00 Search
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/products?query=aam&limit=5
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.items[0].name: contains Mango
+  res.body.items[0].kind: eq fresh
+  res.body.items[0].evidence.standing: eq untested
+  res.body.items[0].nutrition.basis: eq g
+}
+
+script:post-response {
+  bru.setVar("freshId", res.body.items[0].id);
+}
+
+docs {
+  **Endpoint:** `GET /api/v1/products`
+
+  **This test verifies:** a Hindi name finds the fresh food, with nutrition and no test result.
+}

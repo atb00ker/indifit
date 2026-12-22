@@ -1,0 +1,23 @@
+meta {
+  name: 02-02 Unknown Category
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/products?category=sweet
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+  res.body.code: eq VALIDATION_ERROR
+  res.body.field: eq category
+}
+
+docs {
+  **Endpoint:** `GET /api/v1/products`
+
+  **This test verifies:** an unknown filter is refused with the known ones.
+}

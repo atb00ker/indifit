@@ -1,0 +1,22 @@
+meta {
+  name: 02-03 Unknown Barcode
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/products/barcode/8901058000290
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.code: eq ENTITY_NOT_FOUND
+}
+
+docs {
+  **Endpoint:** `GET /api/v1/products/barcode/8901058000290`
+
+  **This test verifies:** a barcode without a product is not found.
+}

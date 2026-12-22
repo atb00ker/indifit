@@ -1,0 +1,37 @@
+meta {
+  name: 03-05 Approve Product
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/v1/review/submissions/{{submissionId}}/approve
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "note": null
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.data.status: eq approved
+  res.body.data.productId: isString
+}
+
+script:post-response {
+  bru.setVar("productId", res.body.data.productId);
+}
+
+docs {
+  **Endpoint:** `POST /api/v1/review/submissions/{submissionId}/approve`
+
+  **This test verifies:** an approval publishes the product.
+}

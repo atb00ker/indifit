@@ -1,0 +1,49 @@
+meta {
+  name: 03-00 Needs an Account
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/submissions
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "type": "product",
+    "details": {
+      "kind": "packaged",
+      "category": "noodles-pasta",
+      "name": "Masala Noodles",
+      "brand": "Example",
+      "quantity": "70 g",
+      "barcode": "8901058000290",
+      "description": null,
+      "ingredients": "Wheat flour, palm oil, salt",
+      "nutrition": {
+        "basis": "g",
+        "amounts": {
+          "energy": 427,
+          "fat": 15.7,
+          "saturated-fat": 7.3,
+          "sodium": 1028.6
+        }
+      },
+      "serving": 70,
+      "photoId": null
+    }
+  }
+}
+
+assert {
+  res.status: eq 401
+  res.body.code: eq UNAUTHORIZED
+}
+
+docs {
+  **Endpoint:** `POST /api/v1/submissions`
+
+  **This test verifies:** nobody submits without signing in.
+}

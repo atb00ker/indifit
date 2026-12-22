@@ -1,0 +1,23 @@
+meta {
+  name: 02-04 Sources
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/sources
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.total: eq 3
+  res.body.items[0].license: eq CC0 1.0
+}
+
+docs {
+  **Endpoint:** `GET /api/v1/sources`
+
+  **This test verifies:** every data source comes with its license and credit.
+}
