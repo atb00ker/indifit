@@ -32,6 +32,7 @@ CREATE TABLE products (
   image_url         text,
   hidden_reason     text,
   search_text       text        NOT NULL,
+  title_words       text[]      NOT NULL,
   details           jsonb       NOT NULL,
   UNIQUE (source, source_reference),
   CHECK ((hidden_at IS NULL) = (hidden_reason IS NULL))
@@ -42,6 +43,7 @@ CREATE INDEX products_name ON products (name, id) WHERE hidden_at IS NULL;
 CREATE INDEX products_category ON products (category) WHERE hidden_at IS NULL;
 CREATE INDEX products_photo ON products (photo_id) WHERE photo_id IS NOT NULL;
 CREATE INDEX products_search ON products USING gin (search_text gin_trgm_ops);
+CREATE INDEX products_title ON products USING gin (title_words);
 
 -- Every version a change replaced.
 CREATE TABLE product_revisions (

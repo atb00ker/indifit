@@ -6,7 +6,7 @@ Routine dependency updates wait at least seven full days after the upstream rele
 
 | Tool | Setting | Covers |
 | --- | --- | --- |
-| Dependabot | `cooldown: default-days: 7` on every ecosystem in [`.github/dependabot.yml`](../.github/dependabot.yml) | npm, both Cargo workspaces, GitHub Actions, the API image and the Compose image |
+| Dependabot | `cooldown: default-days: 7` on every ecosystem in [`.github/dependabot.yml`](../.github/dependabot.yml) | npm, Cargo, GitHub Actions, the API image and the Compose image |
 | pnpm | `minimumReleaseAge: 10080` (minutes) in [`pnpm-workspace.yaml`](../pnpm-workspace.yaml) | `pnpm install`, `pnpm update`, `make update` and `make update-latest` |
 | Cargo | No setting on stable Cargo | `cargo update` in `make update` and `make update-latest` resolves the newest release, so check the merge rule below by hand |
 

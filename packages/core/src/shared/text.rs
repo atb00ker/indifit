@@ -87,6 +87,13 @@ pub fn link(value: &str, field: &str) -> DomainResult<Url> {
     Ok(url)
 }
 
+/// The words of a text in lower case. Everything but letters and digits separates them.
+pub(crate) fn words(text: &str) -> impl Iterator<Item = String> + '_ {
+    text.split(|symbol: char| !symbol.is_alphanumeric())
+        .filter(|word| !word.is_empty())
+        .map(str::to_lowercase)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

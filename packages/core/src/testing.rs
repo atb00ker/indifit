@@ -1,5 +1,7 @@
 //! Fixtures and an in-memory catalog for the unit tests of this crate.
 
+use std::cmp::Reverse;
+use std::collections::BTreeSet;
 use std::sync::Mutex;
 
 use async_trait::async_trait;
@@ -135,6 +137,22 @@ impl ProductRepository for MemoryCatalog {
         Ok(known
             .find(|product| product.details.barcode.as_ref() == Some(barcode))
             .cloned())
+    }
+
+    async fn titled(&self, words: &BTreeSet<String>, limit: u32) -> DomainResult<Vec<Product>> {
+        let mut found: Vec<Product> = self
+            .products
+            .iter()
+            .filter(|product| product.details.kind == Kind::Packaged)
+            .filter(|product| {
+                let title = product.details.title_words();
+                !title.is_empty() && title.is_subset(words)
+            })
+            .cloned()
+            .collect();
+        found.sort_by_key(|product| Reverse(product.details.title_words().len()));
+        found.truncate(limit as usize);
+        Ok(found)
     }
 
     async fn categories(&self) -> DomainResult<Vec<(Category, u64)>> {
