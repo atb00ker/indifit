@@ -944,9 +944,9 @@ dependencies = [
 
 [[package]]
 name = "hyper"
-version = "1.13.0"
+version = "1.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "229c6ff5584df4c6becbfe00567128bac768c8cd32ebc8a8366bd81ed072e8f3"
+checksum = "0b4103e2402359816f712c8d94e2258d6a1af36030e67bdec27448b22526eb0c"
 dependencies = [
  "atomic-waker",
  "bytes",
@@ -979,9 +979,9 @@ dependencies = [
 
 [[package]]
 name = "hyper-util"
-version = "0.1.21"
+version = "0.1.22"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ddc03d96684f9226b8a787cdb71488417b53ab5ea8fdb1dac946cb9431cc8bff"
+checksum = "94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a"
 dependencies = [
  "base64 0.23.1",
  "bytes",
@@ -996,6 +996,7 @@ dependencies = [
  "percent-encoding",
  "pin-project-lite",
  "socket2",
+ "sync_wrapper",
  "tokio",
  "tower-service",
  "tracing",
@@ -1159,7 +1160,7 @@ dependencies = [
  "indifit-datasets",
  "indifit-logger",
  "indifit-middleware",
- "jiff",
+ "jiff 1.1.1",
  "rsauth",
  "serde",
  "serde_json",
@@ -1177,7 +1178,7 @@ dependencies = [
 name = "indifit-contracts"
 version = "0.0.0"
 dependencies = [
- "jiff",
+ "jiff 1.1.1",
  "serde",
  "serde_json",
  "ts-rs",
@@ -1190,7 +1191,7 @@ name = "indifit-core"
 version = "0.0.0"
 dependencies = [
  "async-trait",
- "jiff",
+ "jiff 1.1.1",
  "serde",
  "serde_json",
  "thiserror",
@@ -1206,8 +1207,8 @@ dependencies = [
  "async-trait",
  "indifit-core",
  "indifit-logger",
- "jiff",
- "jiff-sqlx",
+ "jiff 1.1.1",
+ "jiff-sqlx 1.0.0",
  "rsauth",
  "sqlx",
  "thiserror",
@@ -1223,7 +1224,7 @@ dependencies = [
  "csv",
  "flate2",
  "indifit-core",
- "jiff",
+ "jiff 1.1.1",
  "serde",
  "serde_json",
 ]
@@ -1283,14 +1284,28 @@ version = "0.2.46"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "175dc66334db3b9ab9985bf8b61cfed50dc16d20964bb47f9e479adcae984a7f"
 dependencies = [
- "jiff-core",
- "jiff-static",
+ "jiff-core 0.1.8",
+ "jiff-static 0.2.46",
  "jiff-tzdb-platform",
  "log",
  "portable-atomic",
  "portable-atomic-util",
  "serde_core",
  "windows-link",
+]
+
+[[package]]
+name = "jiff"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9d5393684dfd5427b4d4082e58d89fcbf1d7ed781ccb099fa4abd2274a77c2ec"
+dependencies = [
+ "jiff-core 1.1.1",
+ "jiff-static 1.1.1",
+ "log",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde_core",
 ]
 
 [[package]]
@@ -1303,12 +1318,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "jiff-core"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b1f918f02a7e79250969f68b51dd20caaf737427f9d48d66067690338cbce62c"
+dependencies = [
+ "log",
+]
+
+[[package]]
 name = "jiff-sqlx"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a6639870bba69eee8eb23555a5fe8c554f7731c5692c1a4abf834eba77414491"
 dependencies = [
- "jiff",
+ "jiff 0.2.46",
+ "sqlx",
+]
+
+[[package]]
+name = "jiff-sqlx"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a4996ad290ff7f7081becdda47e28556fbebb81618c599eac5d09182b5a60e38"
+dependencies = [
+ "jiff 1.1.1",
  "sqlx",
 ]
 
@@ -1318,10 +1352,22 @@ version = "0.2.46"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c7b1af7547d47354bc438d797e3854601bde8f8d185780c5ba4ab27afa54f1ba"
 dependencies = [
- "jiff-core",
+ "jiff-core 0.1.8",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
+]
+
+[[package]]
+name = "jiff-static"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b59343d353d716f83000dd6cb7aad197cdb44001e4ada78d71f93d4e57bb851b"
+dependencies = [
+ "jiff-core 1.1.1",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -1854,7 +1900,7 @@ name = "rsauth-contracts"
 version = "0.1.0"
 source = "git+https://github.com/atb00ker/rsauth?rev=8e832d72d3a795d7f0b8106594897c5136546f53#8e832d72d3a795d7f0b8106594897c5136546f53"
 dependencies = [
- "jiff",
+ "jiff 0.2.46",
  "rsauth-core",
  "serde",
  "serde_json",
@@ -1868,7 +1914,7 @@ version = "0.1.0"
 source = "git+https://github.com/atb00ker/rsauth?rev=8e832d72d3a795d7f0b8106594897c5136546f53#8e832d72d3a795d7f0b8106594897c5136546f53"
 dependencies = [
  "async-trait",
- "jiff",
+ "jiff 0.2.46",
  "subtle",
  "thiserror",
  "tracing",
@@ -1913,7 +1959,7 @@ source = "git+https://github.com/atb00ker/rsauth?rev=8e832d72d3a795d7f0b81065948
 dependencies = [
  "async-trait",
  "base64 0.23.1",
- "jiff",
+ "jiff 0.2.46",
  "ring",
  "rsauth-core",
  "rsauth-https",
@@ -1942,8 +1988,8 @@ version = "0.1.0"
 source = "git+https://github.com/atb00ker/rsauth?rev=8e832d72d3a795d7f0b8106594897c5136546f53#8e832d72d3a795d7f0b8106594897c5136546f53"
 dependencies = [
  "async-trait",
- "jiff",
- "jiff-sqlx",
+ "jiff 0.2.46",
+ "jiff-sqlx 0.2.2",
  "rsauth-core",
  "sqlx",
  "tokio",
@@ -2708,7 +2754,7 @@ version = "12.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "756050066659291d47a554a9f558125db17428b073c5ffce1daf5dcb0f7231d8"
 dependencies = [
- "jiff",
+ "jiff 0.2.46",
  "serde_json",
  "thiserror",
  "ts-rs-macros",

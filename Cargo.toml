@@ -33,8 +33,8 @@ hyper-util = "0.1.21"
 # Uploaded photos, decoded and written again.
 image = { version = "0.25.9", default-features = false, features = ["jpeg", "png", "webp"] }
 # The line rsauth, utoipa and ts-rs support; `jiff-sqlx` maps it to `timestamptz` and `date`.
-jiff = { version = "0.2.46", default-features = false, features = ["std", "serde"] }
-jiff-sqlx = { version = "0.2.2", default-features = false }
+jiff = { version = "1.1.1", default-features = false, features = ["std", "serde"] }
+jiff-sqlx = { version = "1.0.0", default-features = false }
 # Authentication, pinned to a commit until its first release.
 rsauth = { git = "https://github.com/atb00ker/rsauth", rev = "8e832d72d3a795d7f0b8106594897c5136546f53", default-features = false }
 serde = { version = "1.0.228", features = ["derive"] }
