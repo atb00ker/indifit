@@ -1,3 +1,5 @@
+use std::collections::BTreeSet;
+
 use async_trait::async_trait;
 use uuid::Uuid;
 
@@ -39,6 +41,8 @@ pub trait ProductRepository: Send + Sync {
     async fn get(&self, id: Uuid) -> DomainResult<Option<Product>>;
     async fn list(&self, ids: &[Uuid]) -> DomainResult<Vec<Product>>;
     async fn find(&self, barcode: &Barcode) -> DomainResult<Option<Product>>;
+    /// Packaged products whose title words are all among these, the most words first.
+    async fn titled(&self, words: &BTreeSet<String>, limit: u32) -> DomainResult<Vec<Product>>;
     /// Products per category, without the empty ones.
     async fn categories(&self) -> DomainResult<Vec<(Category, u64)>>;
     /// Earlier versions, newest first.

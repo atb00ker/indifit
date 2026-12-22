@@ -1,3 +1,5 @@
+use std::collections::BTreeSet;
+
 use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
@@ -5,7 +7,7 @@ use uuid::Uuid;
 use crate::domains::catalog::entities::barcode::Barcode;
 use crate::domains::catalog::entities::nutrition::Nutrition;
 use crate::shared::codes::codes;
-use crate::shared::text::{line, lines, optional_line};
+use crate::shared::text::{line, lines, optional_line, words};
 use crate::{DomainError, DomainResult};
 
 codes! {
@@ -118,6 +120,16 @@ impl Details {
         words.extend(self.aliases.iter().map(String::as_str));
         words.push(self.category.as_str());
         words.join(" ").to_lowercase()
+    }
+
+    /// The distinct words of the name and brand, which a shop's title of the product contains.
+    /// None when the name has no letter or digit, because the brand alone names no product.
+    pub fn title_words(&self) -> BTreeSet<String> {
+        let mut found: BTreeSet<String> = words(&self.name).collect();
+        if !found.is_empty() {
+            found.extend(words(self.brand.as_deref().unwrap_or_default()));
+        }
+        found
     }
 }
 

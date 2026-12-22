@@ -1,17 +1,21 @@
-use std::collections::HashSet;
+use std::cmp::Reverse;
+use std::collections::BTreeSet;
 use std::sync::Arc;
 
 use crate::domains::catalog::entities::barcode::Barcode;
-use crate::domains::catalog::entities::product::{Details, Kind, Product};
-use crate::domains::catalog::repositories::{ProductFilter, ProductRepository};
-use crate::domains::catalog::services::catalog_service::{CatalogService, ProductEntry, words};
+use crate::domains::catalog::entities::product::{Details, Product};
+use crate::domains::catalog::repositories::ProductRepository;
+use crate::domains::catalog::services::catalog_service::{CatalogService, ProductEntry};
 use crate::domains::listings::entities::listing::Listing;
 use crate::domains::listings::repositories::ListingRepository;
 use crate::shared::codes::codes;
-use crate::{DomainError, DomainResult, PaginationOptions};
+use crate::shared::text::words;
+use crate::{DomainError, DomainResult};
 
 const TITLE_LENGTH: usize = 500;
 const CANDIDATES: usize = 5;
+/// Read before pack sizes order them.
+const TITLED_MAX: u32 = 50;
 
 codes! {
     Confidence, "confidence" {
@@ -106,56 +110,16 @@ impl MatchService {
 
     /// Packaged products whose whole name and brand appear in the title.
     async fn candidates(&self, title: &str) -> DomainResult<Vec<Product>> {
-        let title_words: Vec<String> = title
-            .split(|symbol: char| !symbol.is_alphanumeric())
-            .filter(|word| !word.is_empty())
-            .map(str::to_lowercase)
-            .collect();
-        // Shop titles start with the brand and name; pack sizes and slogans follow.
-        let filter = ProductFilter {
-            words: title_words.iter().take(2).cloned().collect(),
-            kind: Some(Kind::Packaged),
-            ..ProductFilter::default()
-        };
-        if filter.words.is_empty() {
-            return Ok(Vec::new());
-        }
-        let found = self
-            .products
-            .search(
-                &filter,
-                PaginationOptions {
-                    limit: 50,
-                    offset: 0,
-                },
-            )
-            .await?;
-        let title_words: HashSet<String> = title_words.into_iter().collect();
-        let mut ranked: Vec<_> = found
-            .items
-            .into_iter()
-            .filter_map(|product| {
-                let name = words(&product.details.name);
-                let brand = words(product.details.brand.as_deref().unwrap_or_default());
-                let complete = !name.is_empty()
-                    && name
-                        .iter()
-                        .chain(&brand)
-                        .all(|word| title_words.contains(word));
-                let size = words(product.details.quantity.as_deref().unwrap_or_default());
-                let same_size = size
-                    .iter()
-                    .filter(|word| title_words.contains(*word))
-                    .count();
-                complete.then_some((name.len() + same_size, product))
-            })
-            .collect();
-        ranked.sort_by_key(|(score, _)| std::cmp::Reverse(*score));
-        Ok(ranked
-            .into_iter()
-            .take(CANDIDATES)
-            .map(|(_, product)| product)
-            .collect())
+        let title: BTreeSet<String> = words(title).collect();
+        let mut found = self.products.titled(&title, TITLED_MAX).await?;
+        found.sort_by_cached_key(|product| {
+            let details = &product.details;
+            let size = words(details.quantity.as_deref().unwrap_or_default());
+            let same_size = size.filter(|word| title.contains(word)).count();
+            Reverse(details.title_words().len() + same_size)
+        });
+        found.truncate(CANDIDATES);
+        Ok(found)
     }
 }
 

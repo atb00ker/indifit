@@ -11,6 +11,7 @@ use crate::domains::evidence::entities::summary::{EvidenceSummary, summarize};
 use crate::domains::evidence::repositories::{ReportFilter, ReportRepository};
 use crate::domains::listings::entities::listing::ProductListing;
 use crate::domains::listings::repositories::ListingRepository;
+use crate::shared::text;
 use crate::{DomainError, DomainResult, PaginatedResult, PaginationOptions};
 
 const WORDS_MAX: usize = 8;
@@ -88,7 +89,7 @@ impl CatalogService {
             });
         }
         let filter = ProductFilter {
-            words: words(query),
+            words: search_words(query),
             ..filter
         };
         let found = self.products.search(&filter, page).await?;
@@ -199,13 +200,8 @@ impl CatalogService {
 }
 
 /// The words of a query in lower case, without punctuation around them.
-pub(crate) fn words(query: &str) -> Vec<String> {
-    query
-        .split(|symbol: char| !symbol.is_alphanumeric())
-        .filter(|word| !word.is_empty())
-        .take(WORDS_MAX)
-        .map(str::to_lowercase)
-        .collect()
+fn search_words(query: &str) -> Vec<String> {
+    text::words(query).take(WORDS_MAX).collect()
 }
 
 pub(crate) fn checked_page(page: PaginationOptions) -> DomainResult<PaginationOptions> {
@@ -278,7 +274,7 @@ mod tests {
 
     #[test]
     fn splits_queries() {
-        assert_eq!(words(" MAGGI, 2-Minute "), ["maggi", "2", "minute"]);
-        assert_eq!(words("आम"), ["आम"]);
+        assert_eq!(search_words(" MAGGI, 2-Minute "), ["maggi", "2", "minute"]);
+        assert_eq!(search_words("आम"), ["आम"]);
     }
 }

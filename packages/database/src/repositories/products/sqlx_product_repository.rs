@@ -1,10 +1,10 @@
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 
 use async_trait::async_trait;
 use indifit_core::{
-    Barcode, Category, Details, DomainResult, ImportCount, ImportRecord, Origin, PaginatedResult,
-    PaginationOptions, Product, ProductFilter, ProductRepository, ReportKind, Revision, Source,
-    TestFilter, Verdict,
+    Barcode, Category, Details, DomainResult, ImportCount, ImportRecord, Kind, Origin,
+    PaginatedResult, PaginationOptions, Product, ProductFilter, ProductRepository, ReportKind,
+    Revision, Source, TestFilter, Verdict,
 };
 use jiff_sqlx::{Timestamp, ToSqlx};
 use sqlx::types::Json;
@@ -256,14 +256,15 @@ pub(crate) async fn insert_product(
     image_url: Option<&str>,
 ) -> Result<Option<Uuid>, sqlx::Error> {
     sqlx::query_scalar(
-        "INSERT INTO products (details, search_text, source, source_reference, source_url,
-                               source_updated_at, image_url)
-         VALUES ($1, $2, $3, $4, $5, $6, $7)
+        "INSERT INTO products (details, search_text, title_words, source, source_reference,
+                               source_url, source_updated_at, image_url)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
          ON CONFLICT DO NOTHING
          RETURNING id",
     )
     .bind(Json(details))
     .bind(details.search_text())
+    .bind(title_words(details))
     .bind(origin.source.as_str())
     .bind(&origin.reference)
     .bind(&origin.url)
@@ -293,12 +294,13 @@ pub(crate) async fn replace_details(
     .await?;
     let replaced = sqlx::query(
         "UPDATE products
-         SET details = $2, search_text = $3, revision = revision + 1, updated_at = now()
+         SET details = $2, search_text = $3, title_words = $4, revision = revision + 1, updated_at = now()
          WHERE id = $1",
     )
     .bind(product)
     .bind(Json(details))
     .bind(details.search_text())
+    .bind(title_words(details))
     .execute(connection)
     .await;
     match replaced {
@@ -306,6 +308,10 @@ pub(crate) async fn replace_details(
         Err(error) if is_unique_violation(&error) => Ok(false),
         Err(error) => Err(error),
     }
+}
+
+fn title_words(details: &Details) -> Vec<String> {
+    details.title_words().into_iter().collect()
 }
 
 fn products(rows: Vec<ProductRow>) -> DomainResult<Vec<Product>> {
@@ -358,6 +364,26 @@ impl ProductRepository for SqlxProductRepository {
             .await
             .map_err(failed("database.products.find.failed"))?;
         row.map(ProductRow::product).transpose()
+    }
+
+    async fn titled(&self, words: &BTreeSet<String>, limit: u32) -> DomainResult<Vec<Product>> {
+        let words: Vec<&str> = words.iter().map(String::as_str).collect();
+        // `&&` leaves out products without title words, which every title would contain.
+        let rows = QueryBuilder::new("SELECT ")
+            .push(COLUMNS)
+            .push(" FROM products WHERE hidden_at IS NULL AND kind = ")
+            .push_bind(Kind::Packaged.as_str())
+            .push(" AND title_words && ")
+            .push_bind(&words)
+            .push(" AND title_words <@ ")
+            .push_bind(&words)
+            .push(" ORDER BY cardinality(title_words) DESC, name, id LIMIT ")
+            .push_bind(i64::from(limit))
+            .build_query_as()
+            .fetch_all(&self.pool)
+            .await
+            .map_err(failed("database.products.titled.failed"))?;
+        products(rows)
     }
 
     async fn categories(&self) -> DomainResult<Vec<(Category, u64)>> {

@@ -191,6 +191,27 @@ async fn searches_names_aliases_and_typing_errors(pool: PgPool) {
 
 #[sqlx::test(migrations = false)]
 #[ignore = "requires Postgres; see the local checks in CLAUDE.md"]
+async fn finds_the_products_a_title_names(pool: PgPool) {
+    let stores = Stores::new(pool).await;
+    for name in ["Noodles", "Masala Noodles", "Masala Oats", "\u{2615}"] {
+        stores.add(details(name)).await;
+    }
+    let titled = async |title: &str, limit| -> Vec<String> {
+        let words = title.split(' ').map(str::to_owned).collect();
+        let found = stores.products.titled(&words, limit).await.expect("read");
+        found
+            .into_iter()
+            .map(|product| product.details.name)
+            .collect()
+    };
+    let title = "buy example 2 minute masala noodles 70 g";
+    assert_eq!(titled(title, 5).await, ["Masala Noodles", "Noodles"]);
+    assert_eq!(titled(title, 1).await, ["Masala Noodles"]);
+    assert_eq!(titled("masala noodles", 5).await, Vec::<String>::new());
+}
+
+#[sqlx::test(migrations = false)]
+#[ignore = "requires Postgres; see the local checks in CLAUDE.md"]
 async fn imports_refresh_records_but_not_corrections(pool: PgPool) {
     let stores = Stores::new(pool).await;
     let first = [
