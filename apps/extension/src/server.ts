@@ -14,6 +14,8 @@ import {
 import type { z } from "zod";
 
 const KEY = "server";
+/** A browser stops the background script that waits much longer. */
+const PATIENCE = 20_000;
 
 export async function readServer(): Promise<string | undefined> {
   const stored = (await chrome.storage.local.get(KEY))[KEY];
@@ -22,6 +24,12 @@ export async function readServer(): Promise<string | undefined> {
 
 export async function saveServer(address: string): Promise<void> {
   await chrome.storage.local.set({ [KEY]: address });
+}
+
+/** What the browser is asked to allow. Firefox takes no port here, so it covers all of the host. */
+export function permissionFor(server: string): string {
+  const { protocol, hostname } = new URL(server);
+  return `${protocol}//${hostname}/*`;
 }
 
 /** Why the server gave no answer, in words for the shopper. */
@@ -37,6 +45,7 @@ async function ask<S extends z.ZodType>(
     ...init,
     credentials: "omit",
     referrerPolicy: "no-referrer",
+    signal: AbortSignal.timeout(PATIENCE),
   }).catch(() => {
     throw new ServerError("The Indifit server cannot be reached.");
   });

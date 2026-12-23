@@ -4,7 +4,7 @@ import type { MatchRequest } from "@indifit/contracts";
 export type Message =
   /** A product page opened. The answer is whether to show the alert. */
   | { type: "look"; page: MatchRequest }
-  /** The product page is gone, although its tab is not. */
+  /** The tab shows something else now. */
   | { type: "leave" }
   /** The shopper closed the alert of the page. */
   | { type: "close"; url: string };

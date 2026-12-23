@@ -15,7 +15,7 @@ Shoppers should learn about failed tests and news on the page of the product, in
 - **It opens by itself only for a confirmed product with a current report or news item.** A possible match only marks the icon. Its panel shows no facts before the shopper picks a product.
 - **Closing lasts** until the browser closes, for that product page.
 - **One code base for both browsers** on Manifest V3. The alert and the popup are the same page of the extension, in a frame that the shop's scripts and styles cannot reach.
-- **Few permissions**: storage, the pages of the supported shops, and the one server, which the browser asks the person about.
+- **Few permissions**: storage, the pages of the supported shops, and the one server, which the browser asks the person about. The permission for the last server goes when another one is chosen.
 
 ## Consequences
 
@@ -26,7 +26,7 @@ Shoppers should learn about failed tests and news on the page of the product, in
 
 ### Negative
 
-- The server still sees the products a person opens, together with the IP address. The settings page says so.
+- The server still sees the products a person opens, together with the IP address. Open Food Facts sees the IP address when a product has a photo there. The settings page says both.
 - A shop that changes its addresses or its markup needs an update of the extension.
 
 ### Neutral

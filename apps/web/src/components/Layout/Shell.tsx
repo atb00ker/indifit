@@ -1,24 +1,28 @@
-import { clearToken } from "@web/auth/token";
+import { useSignOut } from "@web/auth/session";
+import { getToken } from "@web/auth/token";
 import { Header } from "@web/components/Layout/Header";
 import { TabBar } from "@web/components/Layout/TabBar";
 import { DefaultLoading } from "@web/components/Suspense/DefaultLoading";
 import { isApp, readServer, saveServer } from "@web/config";
 import path from "@web/routes/path";
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 
 /** Which server the app shows, and the way to another one. */
 function Server() {
-  const change = () => {
+  const signOut = useSignOut();
+  const [isLeaving, setLeaving] = useState(false);
+  const change = async () => {
+    setLeaving(true);
     // The session belongs to the old server.
-    clearToken();
+    if (getToken()) await signOut();
     saveServer(null);
     globalThis.location.replace(path.home);
   };
   return (
     <span className="mt-2 block">
       Connected to {readServer()}.{" "}
-      <button type="button" className="link min-h-11" onClick={change}>
+      <button type="button" className="link min-h-11" disabled={isLeaving} onClick={change}>
         Change Server
       </button>
     </span>

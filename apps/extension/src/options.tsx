@@ -1,9 +1,18 @@
 import "@extension/styles.css";
+import { forgetAll } from "@extension/looked";
 import { Problem } from "@extension/panel/parts";
-import { readNutrients, readServer, saveServer } from "@extension/server";
+import { permissionFor, readNutrients, readServer, saveServer } from "@extension/server";
 import { Button, Logo, serverAddress, TextField } from "@indifit/ui";
 import { type FormEvent, StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+
+/** Gives back the permission for a server, unless `kept` is on the same host. */
+async function release(server: string | undefined, kept: string | undefined): Promise<void> {
+  if (!server) return;
+  const origin = permissionFor(server);
+  if (kept && permissionFor(kept) === origin) return;
+  await chrome.permissions.remove({ origins: [origin] });
+}
 
 function Options() {
   const [text, setText] = useState("");
@@ -20,10 +29,17 @@ function Options() {
 
   const connect = async (server: string) => {
     // First, because the browser asks only right after a click.
-    const allowed = await chrome.permissions.request({ origins: [`${server}/*`] });
+    const allowed = await chrome.permissions.request({ origins: [permissionFor(server)] });
     if (!allowed) throw new Error("Indifit needs your permission to ask this server.");
-    await readNutrients(server);
+    try {
+      await readNutrients(server);
+    } catch (error) {
+      await release(server, connected);
+      throw error;
+    }
+    if (server !== connected) await forgetAll();
     await saveServer(server);
+    await release(connected, server);
     setConnected(server);
     setText(server);
   };
@@ -79,7 +95,8 @@ function Options() {
         <p>
           Nothing is sent from any other page. Indifit does not read your cart, your orders or your
           account, and it needs no account of its own. The server sees your IP address, like every
-          site you open. What Indifit found is forgotten when you close the browser.
+          site you open. Photos of some products come from Open Food Facts, which then sees your IP
+          address too. What Indifit found is forgotten when you close the browser.
         </p>
       </section>
     </main>

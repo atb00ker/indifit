@@ -36,7 +36,8 @@ export async function rename(displayName: string): Promise<UserResponse> {
 }
 
 export async function logout(): Promise<void> {
-  await apiRequest(auth(routes.logout), POST);
+  // Nobody waits long for a server that is gone.
+  await apiRequest(auth(routes.logout), { ...POST, signal: AbortSignal.timeout(5000) });
 }
 
 export const sessionsQuery = queryOptions({
