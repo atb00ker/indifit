@@ -10,6 +10,7 @@ import { Route, Routes } from "react-router-dom";
 const ScanPage = lazy(() => import("@web/routes/scan/page"));
 const ProductPage = lazy(() => import("@web/routes/product/page"));
 const HistoryPage = lazy(() => import("@web/routes/product/history"));
+const ReportPage = lazy(() => import("@web/routes/product/report"));
 const ReportsPage = lazy(() => import("@web/routes/reports/page"));
 const SourcesPage = lazy(() => import("@web/routes/sources/page"));
 const ContributePage = lazy(() => import("@web/routes/contribute/page"));
@@ -29,6 +30,7 @@ export function AppRouter() {
         <Route path={path.scan} element={<ScanPage />} />
         <Route path={path.product} element={<ProductPage />} />
         <Route path={path.history} element={<HistoryPage />} />
+        <Route path={path.report} element={<ReportPage />} />
         <Route path={path.reports} element={<ReportsPage />} />
         <Route path={path.sources} element={<SourcesPage />} />
         <Route path={path.signIn} element={<SignInPage />} />

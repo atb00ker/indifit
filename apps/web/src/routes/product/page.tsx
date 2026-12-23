@@ -201,7 +201,7 @@ function Reports({
         </Link>
       </div>
       {current.map((report) => (
-        <ReportCard key={report.id} report={report} menu={menu(report)} />
+        <ReportCard key={report.id} productId={product.id} report={report} menu={menu(report)} />
       ))}
       {standing === "untested" ? (
         <div className="panel-dashed">
@@ -222,7 +222,12 @@ function Reports({
           </summary>
           <div className="mt-2 space-y-3">
             {outdated.map((report) => (
-              <ReportCard key={report.id} report={report} menu={menu(report)} />
+              <ReportCard
+                key={report.id}
+                productId={product.id}
+                report={report}
+                menu={menu(report)}
+              />
             ))}
           </div>
         </details>

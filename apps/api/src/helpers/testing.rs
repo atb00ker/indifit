@@ -27,7 +27,6 @@ pub fn config() -> AppConfig {
         port: 3000,
         log_level: LogLevel::Error,
         auto_migrate: false,
-        cors_allowed_origins: Vec::new(),
         db: DbConfig {
             host: "127.0.0.1".to_owned(),
             port: 1,

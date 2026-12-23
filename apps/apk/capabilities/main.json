@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "main",
+  "description": "The app's pages open links in the browser and nothing else.",
+  "windows": ["main"],
+  "permissions": ["opener:allow-default-urls"]
+}

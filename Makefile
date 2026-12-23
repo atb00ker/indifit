@@ -1,4 +1,4 @@
-.PHONY: help install update update-latest setup dev dev-api dev-web run-api migrate seed migrations contracts test audit check build clean
+.PHONY: help install update update-latest setup dev dev-api dev-web run-api migrate seed migrations contracts test audit check build apk clean
 
 .DEFAULT_GOAL := help
 
@@ -23,12 +23,7 @@ help:
 	@echo "  audit          Dependency advisories, licenses, and sources (needs cargo-deny and the network)"
 	@echo "  check          Format, lint, type-check, test, and check dependency boundaries"
 	@echo "  build          Release API binaries + production bundles of the web app and the extensions"
-	@if [ -f native.mk ]; then \
-		echo "  desktop        Build the Linux desktop app (.deb, AppImage) into packages/native/target"; \
-		echo "  apk            Build the Android debug APK (needs the Android SDK and NDK, apps/apk/README.md)"; \
-		echo "  native-check   rustfmt, clippy, and tests of the Tauri apps (needs WebKitGTK)"; \
-		echo "  dev-desktop    Run the desktop app against the web dev server (:4000)"; \
-	fi
+	@echo "  apk            Build the Android app (needs the Android SDK and NDK, apps/apk/README.md)"
 	@echo "  clean          Wipe build output, dependencies, and the database volume"
 
 install:
@@ -95,20 +90,18 @@ check:
 audit:
 	@command -v cargo-deny >/dev/null || (echo "Install cargo-deny first: cargo install --locked cargo-deny" && false)
 	cargo deny --all-features check
-	@if [ -f packages/native/Cargo.toml ]; then \
-		cargo deny --all-features --manifest-path packages/native/Cargo.toml check; \
-	fi
+	cargo deny --all-features --manifest-path apps/apk/Cargo.toml check
 	pnpm audit --prod
 
 build:
 	cargo build --release -p indifit-api -p indifit-database
 	pnpm --filter @indifit/web --filter @indifit/extension build
 
+apk:
+	pnpm --filter @indifit/apk tauri android build --apk --target aarch64
+
 clean:
 	docker compose down -v
 	cargo clean
 	find . -name node_modules -type d -prune -exec rm -rf {} +
 	find . \( -name dist -o -name out -o -name .run \) -type d -prune -exec rm -rf {} +
-
-# Desktop and mobile apps (optional).
--include native.mk

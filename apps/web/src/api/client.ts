@@ -39,17 +39,20 @@ export type RequestOptions = {
   body?: unknown;
   query?: Record<string, string | number | undefined>;
   signal?: AbortSignal;
+  /** Asked instead of the chosen server, before the person connects to it. */
+  server?: string;
   /** Sent instead of the stored session, right after a sign-in. */
   token?: string;
 };
 
-function address(path: string, query: RequestOptions["query"]): string {
+function address(path: string, { query, server }: RequestOptions): string {
   const params = new URLSearchParams();
   for (const [name, value] of Object.entries(query ?? {})) {
     if (value !== undefined && value !== "") params.set(name, String(value));
   }
   const text = params.toString();
-  return serverUrl(`${path}${text ? `?${text}` : ""}`);
+  const full = `${path}${text ? `?${text}` : ""}`;
+  return server ? `${server}${full}` : serverUrl(full);
 }
 
 function prepare(options: RequestOptions, token: string | null): RequestInit {
@@ -79,7 +82,7 @@ export async function apiRequest(path: string, options: RequestOptions = {}): Pr
   const token = options.token ?? getToken();
   let response: Response;
   try {
-    response = await fetch(address(path, options.query), prepare(options, token));
+    response = await fetch(address(path, options), prepare(options, token));
   } catch (error) {
     if (options.signal?.aborted) throw error;
     log("warn", "web.api.request.unreachable", { path });

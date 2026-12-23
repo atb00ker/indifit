@@ -1,9 +1,29 @@
+import { clearToken } from "@web/auth/token";
 import { Header } from "@web/components/Layout/Header";
 import { TabBar } from "@web/components/Layout/TabBar";
 import { DefaultLoading } from "@web/components/Suspense/DefaultLoading";
+import { isApp, readServer, saveServer } from "@web/config";
 import path from "@web/routes/path";
 import { Suspense, useEffect } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
+
+/** Which server the app shows, and the way to another one. */
+function Server() {
+  const change = () => {
+    // The session belongs to the old server.
+    clearToken();
+    saveServer(null);
+    globalThis.location.replace(path.home);
+  };
+  return (
+    <span className="mt-2 block">
+      Connected to {readServer()}.{" "}
+      <button type="button" className="link min-h-11" onClick={change}>
+        Change Server
+      </button>
+    </span>
+  );
+}
 
 /** The frame of every page: the header, the page, and the tabs at the bottom of phones. */
 export function Shell() {
@@ -31,6 +51,7 @@ export function Shell() {
         <Link to={path.sources} className="link">
           Data Sources And Guidance
         </Link>
+        {isApp ? <Server /> : null}
       </footer>
       <TabBar />
     </div>

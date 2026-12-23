@@ -1,0 +1,34 @@
+[workspace]
+
+[package]
+name = "indifit-apk"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.94"
+license = "MIT"
+publish = false
+
+[lib]
+name = "indifit_apk"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+tauri = { version = "2", default-features = false, features = ["wry"] }
+tauri-plugin-opener = "2"
+
+[build-dependencies]
+tauri-build = { version = "2", default-features = false , features = [] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+print_stderr = "deny"
+print_stdout = "deny"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

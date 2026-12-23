@@ -15,6 +15,7 @@ Start with the [DotMCP development working agreement](https://github.com/atb00ke
 | Food data | [Data sources and licenses](docs/data-sources.md), [ADR-006](docs/adr/006-open-food-data.md) and readers in `packages/datasets` |
 | Evidence and moderation | [ADR-007](docs/adr/007-reviewed-contributions.md) and [nutrition guidance](docs/nutrition-guidance.md) |
 | Extension | [Guide](apps/extension/README.md) and [ADR-009](docs/adr/009-shop-extension.md). Shared look and components are in `packages/ui` |
+| Android app | [Guide](apps/apk/README.md) and [ADR-010](docs/adr/010-android-app.md). It shows `apps/web` |
 | HTTP and shared types | [API response patterns](.claude/skills/api-response-patterns/SKILL.md), [contract generation](docs/adr/004-contracts-and-type-sharing.md) and [Bruno tests](.claude/skills/bruno-tests/SKILL.md) |
 | Authentication | [RSAuth integration](.claude/rules/rsauth.md) in `packages/middleware` |
 | Database and runtime | [SQLx migrations](.claude/rules/migrations.md), [container deployment](docs/deployment-container.md) and [environment variables](docs/env.md) |
@@ -37,7 +38,7 @@ Select checks using [DotMCP's verification guidance](https://github.com/atb00ker
 | Database or API behavior | `bash scripts/with-env.sh apps/api/.env.local cargo test --workspace -- --ignored` runs PostgreSQL tests. `bash scripts/test-bruno.sh` runs API tests. Both create throwaway databases. |
 | Integrated workspace or dependency changes | `make check` formats files, runs lint, type checks, tests and boundaries. CI regenerates TypeScript bindings to check for drift. After a dependency change, `make audit` checks advisories, licenses and sources against [`deny.toml`](deny.toml); the Security workflow runs it too. |
 
-Use `make help` to discover optional targets in this checkout. When included, the Tauri shells use a separate Cargo workspace with platform-specific prerequisites. Consult [platform scope](https://github.com/atb00ker/dotmcp/blob/main/development/rules/PLATFORMS.md) before starting platform work.
+Use `make help` to discover optional targets in this checkout. The [Android app](apps/apk/README.md) is a Cargo workspace of its own and needs the Android SDK. Consult [platform scope](https://github.com/atb00ker/dotmcp/blob/main/development/rules/PLATFORMS.md) before starting platform work.
 
 After a Biome upgrade, run `pnpm biome migrate --write` if fields are deprecated. Keep the local schema path in `biome.json`.
 

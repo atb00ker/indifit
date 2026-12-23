@@ -19,7 +19,6 @@ Invalid or missing variables stop the process with a dotted key and every offend
 | `AUTH_SETUP_TOKEN` | No | generated and logged once | Whoever registers first with it becomes the administrator |
 | `AUTH_REGISTRATION` | No | `off` | `open` lets everyone register, `pending` waits for an approval |
 | `AUTH_METHODS` | No | `password` | `password`, `oidc` or both |
-| `CORS_ALLOWED_ORIGINS` | No | none | Comma-separated origins browsers may call from, each exactly as the browser sends it: scheme, host, and a port unless it is the default (`https://app.example.com`, `tauri://localhost`). No wildcards, paths, trailing slashes, or default ports (`:443` for `https`); an entry in another form stops the server at startup. `http://localhost` and `http://127.0.0.1` on any port are always allowed in `local` |
 | `AUTO_MIGRATE` | No | `true` | Apply pending migrations before listening. `false` requires [manually applied migrations](./deployment-container.md#migrations) and only verifies their history |
 | `DB_HOST` | Yes | none | Postgres host |
 | `DB_PORT` | Yes | none | Postgres port |

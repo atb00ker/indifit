@@ -91,6 +91,10 @@ export const categoriesQuery = queryOptions({
   staleTime: RARELY,
 });
 
+/** Fails unless a current Indifit server answers at the address. */
+export const checkServer = (server: string) =>
+  apiFetch(API.nutrients, listResponseSchema(nutrientSchema), { server });
+
 export const nutrientsQuery = queryOptions({
   queryKey: ["nutrients"],
   queryFn: async ({ signal }) =>

@@ -3,7 +3,6 @@
 
 use indifit_core::{Environment, LogLevel};
 use indifit_database::{DbConfig, Env, EnvError, EnvParser};
-use indifit_middleware::origin;
 
 /// The secrets committed in `.env.sample`.
 const SAMPLE_SECRETS: [(&str, &str); 4] = [
@@ -24,8 +23,6 @@ pub struct AppConfig {
     pub port: u16,
     pub log_level: LogLevel,
     pub auto_migrate: bool,
-    /// Exact origins browsers may call the API from, besides localhost in `local`.
-    pub cors_allowed_origins: Vec<String>,
     pub db: DbConfig,
 }
 
@@ -39,21 +36,8 @@ impl AppConfig {
         let port = parser.parse_or::<u16>("PORT", 3000);
         let log_level = parser.parse_or("LOG_LEVEL", LogLevel::Info);
         let auto_migrate = parser.parse_or("AUTO_MIGRATE", true);
-        let cors_entries = parser
-            .optional("CORS_ALLOWED_ORIGINS")
-            .map(|value| comma_list(&value))
-            .unwrap_or_default();
-        let cors_allowed_origins: Vec<String> = cors_entries
-            .iter()
-            .filter_map(|entry| origin(entry))
-            .collect();
-
         if port == 0 {
             parser.reject("PORT");
-        }
-        // One bad entry refuses the whole list, so a typo never narrows or widens it unnoticed.
-        if cors_allowed_origins.len() != cors_entries.len() {
-            parser.reject("CORS_ALLOWED_ORIGINS");
         }
         // The sample's secrets are public, so only a developer's machine may use them.
         if !environment.is_local() {
@@ -73,19 +57,9 @@ impl AppConfig {
             port,
             log_level,
             auto_migrate,
-            cors_allowed_origins,
             db: DbConfig::parse(env)?,
         })
     }
-}
-
-fn comma_list(value: &str) -> Vec<String> {
-    value
-        .split(',')
-        .map(str::trim)
-        .filter(|entry| !entry.is_empty())
-        .map(str::to_owned)
-        .collect()
 }
 
 #[cfg(test)]
@@ -114,7 +88,6 @@ mod tests {
         assert_eq!(config.port, 3000);
         assert_eq!(config.log_level, LogLevel::Info);
         assert!(config.auto_migrate);
-        assert!(config.cors_allowed_origins.is_empty());
     }
 
     #[test]
@@ -157,34 +130,5 @@ mod tests {
         ]))
         .expect_err("invalid");
         assert_eq!(error.fields, vec!["ENVIRONMENT", "PORT", "LOG_LEVEL"]);
-    }
-
-    #[test]
-    fn splits_cors_origins() {
-        let config = AppConfig::parse(&env(&[
-            ("ENVIRONMENT", "local"),
-            (
-                "CORS_ALLOWED_ORIGINS",
-                "https://app.example.com, tauri://localhost,",
-            ),
-        ]))
-        .expect("valid");
-        assert_eq!(
-            config.cors_allowed_origins,
-            vec!["https://app.example.com", "tauri://localhost"]
-        );
-    }
-
-    #[test]
-    fn refuses_cors_entries_that_are_not_origins() {
-        let error = AppConfig::parse(&env(&[
-            ("ENVIRONMENT", "local"),
-            (
-                "CORS_ALLOWED_ORIGINS",
-                "https://app.example.com,.example.org",
-            ),
-        ]))
-        .expect_err("refused");
-        assert_eq!(error.fields, vec!["CORS_ALLOWED_ORIGINS"]);
     }
 }

@@ -12,6 +12,7 @@
 **/*.env
 **/*.key
 **/*.pem
+apps/apk
 apps/extension
 apps/web
 packages/ui
