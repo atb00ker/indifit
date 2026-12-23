@@ -78,6 +78,7 @@ See [local checks](CLAUDE.md#local-checks) for Postgres and Bruno integration te
 | --- | --- | --- |
 | `apps/api` | `indifit-api` | axum HTTP server, composition root, OpenAPI routes, and the migration, import and export commands |
 | `apps/web` | `@indifit/web` | Rsbuild and React Router SPA |
+| `apps/apk` | `indifit-apk` | [Android app](./apps/apk/README.md), a Tauri shell around the web app |
 | `apps/extension` | `@indifit/extension` | [Extension](./apps/extension/README.md) for Chrome and Firefox |
 | `packages/ui` | `@indifit/ui` | Look, formats and shared components of the clients |
 | `packages/core` | `indifit-core` | Domain entities, services, ports, shared errors and types |

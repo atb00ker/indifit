@@ -8,9 +8,10 @@ import { PageTitle } from "@web/components/Layout/PageTitle";
 import { Photo } from "@web/components/Product/Photo";
 import { Alert } from "@web/components/Status/Notice";
 import { log } from "@web/logging";
-import { addProductPath, productPath } from "@web/routes/path";
+import path, { addProductPath, productPath } from "@web/routes/path";
 import { type RefObject, useEffect, useRef, useState } from "react";
-import { LuImage } from "react-icons/lu";
+import { LuImage, LuX } from "react-icons/lu";
+import { Link } from "react-router-dom";
 
 /** Between two looks at the camera. */
 const INTERVAL = 200;
@@ -127,24 +128,37 @@ export default function ScanPage() {
   };
 
   return (
-    <div className="page max-w-xl pt-4 md:pt-6">
+    <div className="max-md:fixed max-md:inset-0 max-md:z-20 max-md:flex max-md:flex-col max-md:bg-[#1c1c1a] max-md:pb-[3.75rem] md:page md:max-w-xl md:pt-6">
       <PageTitle page="Scan Barcode" />
-      <h1 className="page-title mb-4">Scan Barcode</h1>
-      <div className="relative overflow-hidden rounded-xl bg-[#1c1c1a] text-white">
-        <video ref={video} muted playsInline className="aspect-4/3 w-full object-cover" />
+      <div className="flex items-center max-md:absolute max-md:inset-x-0 max-md:top-0 max-md:z-10 max-md:bg-black/60 max-md:p-1.5 max-md:text-white md:mb-4">
+        <Link to={path.home} aria-label="Close Scanner" className="icon-button md:hidden">
+          <LuX aria-hidden />
+        </Link>
+        <h1 className="flex-1 text-lg max-md:mr-11 max-md:text-center md:text-4xl">Scan Barcode</h1>
+      </div>
+      <div className="relative overflow-hidden bg-[#1c1c1a] text-white max-md:min-h-40 max-md:flex-1 md:rounded-xl">
+        <video
+          ref={video}
+          muted
+          playsInline
+          className="w-full object-cover max-md:absolute max-md:inset-0 max-md:h-full md:aspect-4/3"
+        />
         <div
           aria-hidden
           className={`absolute inset-x-[12%] inset-y-[24%] rounded-xl border-3 border-white ${problem ? "hidden" : ""}`}
         />
         <p
           role="status"
-          className="absolute inset-x-0 bottom-0 bg-black/60 px-4 py-2.5 text-center text-sm"
+          className="absolute inset-x-0 bottom-0 bg-black/60 px-4 py-2.5 text-center text-sm max-md:pb-5"
         >
           {problem ?? (lookup.isIdle ? "Hold the barcode inside the frame" : `Barcode ${number}`)}
         </p>
       </div>
 
-      <div className="panel mt-4 space-y-4 p-4" aria-live="polite">
+      <div
+        className="space-y-4 bg-surface p-4 max-md:-mt-3 max-md:z-10 max-md:max-h-[60%] max-md:overflow-y-auto max-md:rounded-t-xl md:panel md:mt-4"
+        aria-live="polite"
+      >
         {lookup.data ? <Found product={lookup.data} /> : null}
         {lookup.data === null ? (
           <div className="space-y-3">

@@ -7,7 +7,7 @@ import { Loaded } from "@web/components/Status/Loaded";
 import { Empty } from "@web/components/Status/Notice";
 import { Pages } from "@web/components/Status/Pages";
 import { useFilters } from "@web/hooks/useFilters";
-import { productPath } from "@web/routes/path";
+import { productPath, reportPath } from "@web/routes/path";
 import { Link } from "react-router-dom";
 
 const SHOW = [
@@ -69,7 +69,11 @@ export default function ReportsPage() {
                         <Badge {...reportMark(report)} />
                       </div>
                       <div className="min-w-0">
-                        <h2 className="text-base font-bold">{report.title}</h2>
+                        <h2 className="text-base font-bold">
+                          <Link to={reportPath(productId, report.id)} className="hover:underline">
+                            {report.title}
+                          </Link>
+                        </h2>
                         <p className="mt-0.5">
                           <Link to={productPath(productId)} className="link">
                             {productName}

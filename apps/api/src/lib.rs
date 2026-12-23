@@ -10,17 +10,13 @@ pub mod routes;
 use axum::Router;
 use axum::middleware::from_fn;
 use indifit_middleware::{
-    CorsOptions, catch_panics, cors, deadline, method_not_allowed, not_found, request_id,
-    request_logger, security_headers,
+    catch_panics, cors, deadline, method_not_allowed, not_found, request_id, request_logger,
+    security_headers,
 };
 
 pub use crate::config::{AppConfig, AppState};
 
 pub fn create_app(state: AppState) -> Router {
-    let cors_options = CorsOptions {
-        allow_localhost: state.config.environment.is_local(),
-        allowed_origins: state.config.cors_allowed_origins.clone(),
-    };
     let (router, openapi) = routes::router(&state.auth).split_for_parts();
 
     #[cfg(feature = "docs")]
@@ -41,6 +37,6 @@ pub fn create_app(state: AppState) -> Router {
         .layer(from_fn(request_logger))
         .layer(from_fn(request_id))
         .layer(from_fn(security_headers))
-        .layer(cors(cors_options))
+        .layer(cors())
         .with_state(state)
 }

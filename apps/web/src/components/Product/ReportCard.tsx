@@ -1,13 +1,21 @@
 import type { Report } from "@indifit/contracts";
 import { Badge, reportMark, reportOrigin, SourceLink } from "@indifit/ui";
+import { reportPath } from "@web/routes/path";
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 
-export function ReportCard({ report, menu }: { report: Report; menu?: ReactNode }) {
+type ReportCardProps = { productId: string; report: Report; menu?: ReactNode };
+
+export function ReportCard({ productId, report, menu }: ReportCardProps) {
   return (
     <article className={`panel p-4 ${report.outdated ? "border-dashed" : ""}`}>
       <div className="flex items-start gap-2">
         <Badge {...reportMark(report)} />
-        <h3 className="min-w-0 flex-1 text-base font-bold">{report.title}</h3>
+        <h3 className="min-w-0 flex-1 text-base font-bold">
+          <Link to={reportPath(productId, report.id)} className="hover:underline">
+            {report.title}
+          </Link>
+        </h3>
         {menu ? <div className="-mt-3 -mr-3">{menu}</div> : null}
       </div>
       <p className="mt-1.5 text-sm text-muted">{reportOrigin(report)}</p>

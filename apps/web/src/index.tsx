@@ -1,7 +1,9 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ApiError } from "@web/api/client";
 import { ErrorBoundary } from "@web/components/Error/ErrorBoundary";
+import { isApp, readServer } from "@web/config";
 import { AppRouter } from "@web/routes";
+import ConnectPage from "@web/routes/connect/page";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
@@ -23,9 +25,7 @@ if (container) {
     <React.StrictMode>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
-          <ErrorBoundary>
-            <AppRouter />
-          </ErrorBoundary>
+          <ErrorBoundary>{isApp && !readServer() ? <ConnectPage /> : <AppRouter />}</ErrorBoundary>
         </BrowserRouter>
       </QueryClientProvider>
     </React.StrictMode>

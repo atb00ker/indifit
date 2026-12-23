@@ -5,18 +5,9 @@
 // `from` is a crate name; `to` lists crates it must not depend on directly (normal or build
 // dependencies; dev-dependencies are only compiled for tests and are not checked).
 
-/** @type {{ forbidden: { name: string, severity: "error" | "warn", comment: string, from: string, to: string[], optional?: boolean }[] }} */
+/** @type {{ forbidden: { name: string, severity: "error" | "warn", comment: string, from: string, to: string[] }[] }} */
 export default {
   forbidden: [
-    {
-      name: "native-no-apps",
-      severity: "error",
-      comment:
-        "packages/native is shared by the Tauri apps: it must not depend on an app (apps/dap, apps/apk, apps/ios, apps/api)",
-      from: "indifit-native",
-      to: ["indifit-dap", "indifit-apk", "indifit-ios", "indifit-api"],
-      optional: true,
-    },
     {
       name: "core-no-infrastructure",
       severity: "error",

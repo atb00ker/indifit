@@ -9,7 +9,7 @@ import { Loaded } from "@web/components/Status/Loaded";
 import { Empty } from "@web/components/Status/Notice";
 import { Pages } from "@web/components/Status/Pages";
 import { useFilters } from "@web/hooks/useFilters";
-import path, { addProductPath, productPath } from "@web/routes/path";
+import path, { addProductPath, productPath, reportPath } from "@web/routes/path";
 import { LuScanBarcode, LuSearch } from "react-icons/lu";
 import { Link } from "react-router-dom";
 
@@ -57,7 +57,11 @@ function LatestReports() {
                       {productName}
                     </Link>
                   </h3>
-                  <p className="mt-0.5">{report.title}</p>
+                  <p className="mt-0.5">
+                    <Link to={reportPath(productId, report.id)} className="hover:underline">
+                      {report.title}
+                    </Link>
+                  </p>
                   <p className="mt-0.5 text-sm">
                     <SourceLink url={report.url}>Original Report</SourceLink>
                   </p>

@@ -1,6 +1,6 @@
 # Requirement Coverage
 
-Where each part of the [requirements](./requirements.md) stands. "Web" means that a person can do it in the web app. "Extension" means the [extension](../../apps/extension/README.md) for Chrome and Firefox.
+Where each part of the [requirements](./requirements.md) stands. "Web" means that a person can do it in the web app. "Extension" means the [extension](../../apps/extension/README.md) for Chrome and Firefox, and "Android" the [app](../../apps/apk/README.md), which has all of the web app.
 
 | Requirement | State | Where |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Where each part of the [requirements](./requirements.md) stands. "Web" means tha
 | Recognize the product of a shop page, and label an uncertain match | Extension | [ADR-009](../adr/009-shop-extension.md) |
 | Popover on a shop page only when there is news | Extension | Only for a confirmed product with a current report or news item |
 | Search on the web | Web | [#8](https://github.com/atb00ker/indifit/issues/8) |
-| Search on Android | Open | [#10](https://github.com/atb00ker/indifit/issues/10) |
+| Search on Android | Android | [ADR-010](../adr/010-android-app.md) |
 | Search on iOS | Waits for the owner | [#11](https://github.com/atb00ker/indifit/issues/11) |
 | Seed from open data | Done | [Data sources](../data-sources.md) |
 | People submit items, photos, nutrition facts and reports | Web | [#7](https://github.com/atb00ker/indifit/issues/7) |

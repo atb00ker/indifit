@@ -1,0 +1,4 @@
+<!-- The color `surface` of packages/ui/src/theme.css, seen behind the system bars. -->
+<resources>
+    <color name="surface">#FFFFFF</color>
+</resources>

@@ -8,6 +8,7 @@ import { startOidc } from "@web/auth/oidc";
 import { useSession } from "@web/auth/session";
 import { Loaded } from "@web/components/Status/Loaded";
 import { Alert } from "@web/components/Status/Notice";
+import { isApp, serverUrl } from "@web/config";
 import { AuthPage, useFinish, useFrom } from "@web/routes/auth/frame";
 import path from "@web/routes/path";
 import { Link, Navigate } from "react-router-dom";
@@ -45,6 +46,14 @@ function PasswordForm({ from }: { from: string }) {
 
 function ProviderButton({ provider, from }: { provider: OidcProviderResponse; from: string }) {
   const start = useMutation({ mutationFn: () => startOidc(provider, from) });
+  // The provider sends people back to the server's address, which opens in the browser.
+  if (isApp) {
+    return (
+      <p className="text-sm text-muted">
+        Signing in with {provider.name} works only in the browser, at {serverUrl("/")}.
+      </p>
+    );
+  }
   return (
     <div className="space-y-3">
       <Button className="w-full" busy={start.isPending} onClick={() => start.mutate()}>
