@@ -85,6 +85,15 @@ window.addEventListener("message", ({ source, origin, data }: MessageEvent<Frame
   }
 });
 
+// Not `tabs.onUpdated`: that also fires when the shop only changes the address of the same product.
+window.addEventListener("pagehide", () => {
+  if (current && chrome.runtime?.id) void send({ type: "leave" });
+});
+window.addEventListener("pageshow", ({ persisted }) => {
+  if (persisted && current && chrome.runtime?.id) void look(current);
+});
+
 const timer = setInterval(watch, WATCH);
 current = productPage(location.href);
 if (current) void look(current);
+else void send({ type: "leave" });

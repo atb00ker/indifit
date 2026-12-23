@@ -23,6 +23,12 @@ export async function forget(tab: number): Promise<void> {
   await chrome.storage.session.remove(key(tab));
 }
 
+/** Another server knows nothing of what the last one found. */
+export async function forgetAll(): Promise<void> {
+  const keys = Object.keys(await chrome.storage.session.get());
+  await chrome.storage.session.remove(keys.filter((name) => name !== CLOSED));
+}
+
 /** Tells about every change of a tab. The answer stops it. */
 export function looksOf(tab: number, onChange: (looked?: Looked) => void): () => void {
   const listener = (changes: Record<string, chrome.storage.StorageChange>) => {

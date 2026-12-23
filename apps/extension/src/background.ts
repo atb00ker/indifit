@@ -69,9 +69,6 @@ chrome.runtime.onMessage.addListener((message: Message, sender, answer) => {
   }
 });
 
-chrome.tabs.onUpdated.addListener((tab, change) => {
-  if (change.status === "loading") void forget(tab);
-});
 chrome.tabs.onRemoved.addListener((tab) => void forget(tab));
 
 chrome.runtime.onInstalled.addListener(({ reason }) => {
