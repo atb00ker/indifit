@@ -61,7 +61,7 @@ make dev-web        # web only on :4000
 | `make test` | Rust and TypeScript unit tests |
 | `make check` | Format, lint, type-check, run unit tests, and check dependency boundaries |
 | `make audit` | Dependency advisories, licenses, and sources by `deny.toml`, plus `pnpm audit --prod` (needs [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) and the network; the Security workflow runs the same) |
-| `make build` | Release binaries + production web bundle |
+| `make build` | Release binaries + production bundles of the web app and the extensions |
 | `make clean` | Wipe build output, dependencies, and the database volume |
 
 Use `make help` to list targets available in this checkout, including optional native builds when present. The individual app READMEs cover their build prerequisites.
@@ -78,6 +78,8 @@ See [local checks](CLAUDE.md#local-checks) for Postgres and Bruno integration te
 | --- | --- | --- |
 | `apps/api` | `indifit-api` | axum HTTP server, composition root, OpenAPI routes, and the migration, import and export commands |
 | `apps/web` | `@indifit/web` | Rsbuild and React Router SPA |
+| `apps/extension` | `@indifit/extension` | [Extension](./apps/extension/README.md) for Chrome and Firefox |
+| `packages/ui` | `@indifit/ui` | Look, formats and shared components of the clients |
 | `packages/core` | `indifit-core` | Domain entities, services, ports, shared errors and types |
 | `packages/database` | `indifit-database` | Postgres pool, env, migrations, seed, sqlx repositories |
 | `packages/datasets` | `indifit-datasets` | Readers for the open food data |
@@ -89,7 +91,7 @@ See [local checks](CLAUDE.md#local-checks) for Postgres and Bruno integration te
 
 ## Environment Variables
 
-See [docs/env.md](./docs/env.md) for the full reference. `make setup` copies `apps/api/.env.sample` to `apps/api/.env.local` and `apps/web/.env.example` to `apps/web/.env.local`.
+See [docs/env.md](./docs/env.md) for the full reference. `make setup` copies `apps/api/.env.sample` to `apps/api/.env.local`.
 
 ---
 

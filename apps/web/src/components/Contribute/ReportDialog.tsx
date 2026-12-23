@@ -1,9 +1,8 @@
 import type { ProductResponse, Submission } from "@indifit/contracts";
-import { Button } from "@web/components/Button/Button";
+import { Button, TextArea, TextField } from "@indifit/ui";
 import { ChangeError, refusedField } from "@web/components/Contribute/ChangeError";
 import { Modal } from "@web/components/Dialog/Modal";
 import { Choice } from "@web/components/Form/Choice";
-import { TextArea, TextField } from "@web/components/Form/Field";
 import { WaitNotice } from "@web/components/Status/Notice";
 import { useSubmitChange } from "@web/hooks/useSubmitChange";
 import { type FormEvent, useId, useState } from "react";

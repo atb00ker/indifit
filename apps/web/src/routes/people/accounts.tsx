@@ -4,6 +4,7 @@ import {
   type UserResponse,
   type UserRole,
 } from "@indifit/contracts";
+import { Badge, Button, formatDay, label, SelectField, TextField } from "@indifit/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { errorMessage } from "@web/api/client";
 import {
@@ -15,17 +16,13 @@ import {
   usersQuery,
 } from "@web/api/routes/accounts";
 import { useUser } from "@web/auth/session";
-import { Button } from "@web/components/Button/Button";
 import { Modal } from "@web/components/Dialog/Modal";
 import { ReasonDialog } from "@web/components/Dialog/ReasonDialog";
-import { SelectField, TextField } from "@web/components/Form/Field";
 import { Menu } from "@web/components/Menu/Menu";
-import { Badge } from "@web/components/Status/Badge";
 import { Loaded } from "@web/components/Status/Loaded";
 import { Alert } from "@web/components/Status/Notice";
 import { Pages } from "@web/components/Status/Pages";
 import type { useFilters } from "@web/hooks/useFilters";
-import { formatDay, label } from "@web/products/format";
 import path from "@web/routes/path";
 import { useId, useState } from "react";
 

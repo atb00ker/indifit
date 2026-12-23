@@ -1,5 +1,5 @@
+import { Button } from "@indifit/ui";
 import { errorMessage } from "@web/api/client";
-import { Button } from "@web/components/Button/Button";
 import type { ReactNode } from "react";
 
 /** Something that waits for a person. */

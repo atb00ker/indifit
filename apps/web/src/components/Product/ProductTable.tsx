@@ -1,9 +1,8 @@
 import type { Nutrient, ProductSummary } from "@indifit/contracts";
+import { amountOf, Badges, evidenceMarks, label } from "@indifit/ui";
 import { useQuery } from "@tanstack/react-query";
 import { nutrientsQuery } from "@web/api/routes/catalog";
 import { Photo } from "@web/components/Product/Photo";
-import { Badges } from "@web/components/Status/Badge";
-import { amountOf, evidenceMarks, label } from "@web/products/format";
 import { productPath } from "@web/routes/path";
 import { Link } from "react-router-dom";
 

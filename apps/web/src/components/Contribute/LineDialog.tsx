@@ -1,8 +1,7 @@
 import type { Change, Submission } from "@indifit/contracts";
-import { Button } from "@web/components/Button/Button";
+import { Button, TextArea, TextField } from "@indifit/ui";
 import { ChangeError, refusedField } from "@web/components/Contribute/ChangeError";
 import { Modal } from "@web/components/Dialog/Modal";
-import { TextArea, TextField } from "@web/components/Form/Field";
 import { useSubmitChange } from "@web/hooks/useSubmitChange";
 import { useId, useState } from "react";
 

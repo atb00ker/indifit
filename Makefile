@@ -22,7 +22,7 @@ help:
 	@echo "  test           Rust and TypeScript unit tests"
 	@echo "  audit          Dependency advisories, licenses, and sources (needs cargo-deny and the network)"
 	@echo "  check          Format, lint, type-check, test, and check dependency boundaries"
-	@echo "  build          Release API binaries + production web bundle"
+	@echo "  build          Release API binaries + production bundles of the web app and the extensions"
 	@if [ -f native.mk ]; then \
 		echo "  desktop        Build the Linux desktop app (.deb, AppImage) into packages/native/target"; \
 		echo "  apk            Build the Android debug APK (needs the Android SDK and NDK, apps/apk/README.md)"; \
@@ -45,7 +45,6 @@ update-latest:
 
 setup: install
 	cp -n apps/api/.env.sample apps/api/.env.local 2>/dev/null || true
-	cp -n apps/web/.env.example apps/web/.env.local 2>/dev/null || true
 	pnpm db:start
 	$(MAKE) --no-print-directory migrate
 	$(MAKE) --no-print-directory seed
@@ -103,7 +102,7 @@ audit:
 
 build:
 	cargo build --release -p indifit-api -p indifit-database
-	pnpm --filter @indifit/web build
+	pnpm --filter @indifit/web --filter @indifit/extension build
 
 clean:
 	docker compose down -v

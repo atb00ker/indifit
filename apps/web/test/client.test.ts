@@ -30,7 +30,7 @@ test("sends the session and leaves empty filters out", async () => {
   setToken("secret");
   const query = { query: "", kind: "fresh", limit: 5, tests: undefined };
   await apiFetch("/x", z.object({ ok: z.boolean() }), { query });
-  expect(sent[0]?.url).toBe("http://localhost:3000/x?kind=fresh&limit=5");
+  expect(sent[0]?.url).toBe("/x?kind=fresh&limit=5");
   expect(sent[0]?.headers.get("authorization")).toBe("Bearer secret");
 });
 

@@ -1,0 +1,119 @@
+/* The look of every client: import it after `tailwindcss`, and name this folder with `@source`. */
+@import "@fontsource-variable/archivo";
+@import "@fontsource-variable/archivo-narrow";
+
+:root {
+  color-scheme: light dark;
+}
+
+@theme {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-narrow: "Archivo Narrow Variable", "Archivo Variable", system-ui, sans-serif;
+
+  --color-page: light-dark(#f4f3ef, #101010);
+  --color-surface: light-dark(#ffffff, #1a1a1a);
+  --color-raised: light-dark(#f4f3ef, #262624);
+  --color-line: light-dark(#dddbd4, #333330);
+  --color-control: light-dark(#8c8982, #6e6c66);
+  --color-ink: light-dark(#141414, #f2f2ee);
+  --color-muted: light-dark(#5a5853, #aaa8a2);
+  --color-active: light-dark(#e8e5dc, #33322e);
+  --color-accent: light-dark(#1f4fd1, #8fa8ff);
+  --color-accent-strong: light-dark(#163a9e, #b3c3ff);
+  --color-on-accent: light-dark(#ffffff, #101010);
+
+  --color-fail: light-dark(#a11d12, #ff9d92);
+  --color-fail-soft: light-dark(#fbe9e7, #3d1713);
+  --color-pass: light-dark(#1e6b30, #8fdda3);
+  --color-pass-soft: light-dark(#e5f2e8, #15321d);
+  --color-news: light-dark(#1f3f8f, #a9c0ff);
+  --color-news-soft: light-dark(#e8eefb, #1a2747);
+  --color-plain: light-dark(#4a4a48, #d0cfc9);
+  --color-plain-soft: light-dark(#ecebe7, #2d2d2a);
+  --color-wait: light-dark(#8a4b00, #f5c778);
+  --color-wait-soft: light-dark(#fdf0dc, #3b2a0c);
+  --color-wait-panel: light-dark(#fff9ee, #221a0b);
+  --color-wait-line: light-dark(#c98a2e, #8a6220);
+}
+
+@layer base {
+  html {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  button,
+  [role="radio"],
+  summary,
+  select {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+}
+
+@utility page {
+  @apply mx-auto w-full max-w-[80rem] px-4 sm:px-5;
+}
+
+@utility page-title {
+  @apply text-3xl sm:text-4xl;
+}
+
+@utility panel {
+  @apply rounded-lg border border-line bg-surface;
+}
+
+@utility panel-dashed {
+  @apply rounded-lg border border-dashed border-control p-4;
+}
+
+@utility link {
+  @apply text-accent underline underline-offset-2 hover:text-accent-strong;
+}
+
+@utility field {
+  @apply min-h-11 w-full rounded-md border border-control bg-surface px-3 py-2 text-base text-ink placeholder:text-muted aria-invalid:border-fail disabled:opacity-60;
+}
+
+@utility field-label {
+  @apply mb-1.5 block text-sm text-muted;
+}
+
+@utility chip {
+  @apply inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-md border border-line bg-surface px-3 text-sm hover:bg-raised max-sm:min-h-11;
+}
+
+@utility chip-on {
+  @apply border-ink bg-ink font-semibold text-surface hover:bg-ink;
+}
+
+@utility icon-button {
+  @apply inline-flex size-11 shrink-0 items-center justify-center rounded-md text-xl hover:bg-active disabled:opacity-50;
+}
+
+@utility menu-item {
+  @apply flex min-h-10 w-full items-center rounded-md px-3 text-left hover:bg-active focus-visible:bg-active max-sm:min-h-11;
+}

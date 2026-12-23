@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "@indifit/ui/theme.css";
+@source "../../../packages/ui/src";
+
+/* Browsers give the pages of extensions a font and a size of their own. */
+body {
+  font-family: inherit;
+  font-size: 1rem;
+}

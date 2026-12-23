@@ -1,16 +1,14 @@
+import { Badge, Button, formatDay, label, plural, reportMark, SourceLink } from "@indifit/ui";
 import { useQuery } from "@tanstack/react-query";
 import { categoriesQuery, productsQuery, reportsQuery } from "@web/api/routes/catalog";
-import { Button, ButtonLink } from "@web/components/Button/Button";
+import { ButtonLink } from "@web/components/Button/ButtonLink";
 import { Choice } from "@web/components/Form/Choice";
 import { PageTitle } from "@web/components/Layout/PageTitle";
 import { ProductTable } from "@web/components/Product/ProductTable";
-import { SourceLink } from "@web/components/Product/ReportCard";
-import { Badge } from "@web/components/Status/Badge";
 import { Loaded } from "@web/components/Status/Loaded";
 import { Empty } from "@web/components/Status/Notice";
 import { Pages } from "@web/components/Status/Pages";
 import { useFilters } from "@web/hooks/useFilters";
-import { formatDay, label, plural, reportMark } from "@web/products/format";
 import path, { addProductPath, productPath } from "@web/routes/path";
 import { LuScanBarcode, LuSearch } from "react-icons/lu";
 import { Link } from "react-router-dom";

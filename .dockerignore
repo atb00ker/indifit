@@ -12,6 +12,7 @@
 **/*.env
 **/*.key
 **/*.pem
+apps/extension
 apps/web
-packages/native
+packages/ui
 docs

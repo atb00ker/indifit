@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { errorMessage } from "@web/api/client";
 import { setupQuery } from "@web/api/routes/accounts";
 import { finishOidc } from "@web/auth/oidc";
-import { ButtonLink } from "@web/components/Button/Button";
+import { ButtonLink } from "@web/components/Button/ButtonLink";
 import { Alert } from "@web/components/Status/Notice";
 import { DefaultLoading } from "@web/components/Suspense/DefaultLoading";
 import { AuthPage, useFinish } from "@web/routes/auth/frame";

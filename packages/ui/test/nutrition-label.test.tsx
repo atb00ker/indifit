@@ -1,6 +1,6 @@
 import type { Nutrient } from "@indifit/contracts";
+import { NutritionLabel } from "@indifit/ui";
 import { expect, test } from "@rstest/core";
-import { NutritionLabel } from "@web/components/Product/NutritionLabel";
 import { renderToStaticMarkup } from "react-dom/server";
 
 const NUTRIENTS: Nutrient[] = [

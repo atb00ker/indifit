@@ -16,12 +16,6 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
-    # rsauth and ts-rs still use the 0.2 line, and its types cross their interfaces.
-    ignore:
-      - dependency-name: jiff
-        update-types: ["version-update:semver-major"]
-      - dependency-name: jiff-sqlx
-        update-types: ["version-update:semver-major"]
     groups:
       rust-dependencies:
         patterns:

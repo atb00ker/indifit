@@ -92,9 +92,17 @@ jobs:
         if: needs.scope.outputs.web == 'true'
         run: pnpm test
 
-      - name: Build web
+      - name: Build the web app and the extensions
         if: needs.scope.outputs.web == 'true'
-        run: pnpm --filter @indifit/web build
+        run: pnpm --filter @indifit/web --filter @indifit/extension build
+
+      - name: Keep the extensions
+        if: needs.scope.outputs.web == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: extensions
+          path: apps/extension/dist/*.zip
+          if-no-files-found: error
 
   # Everything that needs Rust or Postgres.
   rust:

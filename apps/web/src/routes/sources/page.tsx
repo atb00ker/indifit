@@ -1,10 +1,8 @@
+import { Badge, type Mark, SourceLink } from "@indifit/ui";
 import { useQuery } from "@tanstack/react-query";
 import { sourcesQuery } from "@web/api/routes/catalog";
 import { PageTitle } from "@web/components/Layout/PageTitle";
-import { SourceLink } from "@web/components/Product/ReportCard";
-import { Badge } from "@web/components/Status/Badge";
 import { Loaded } from "@web/components/Status/Loaded";
-import type { Mark } from "@web/products/format";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 

@@ -1,3 +1,4 @@
+import { Button } from "@indifit/ui";
 import { errorMessage } from "@web/api/client";
 import {
   isAdministrator,
@@ -7,7 +8,6 @@ import {
   useSignOut,
   useUser,
 } from "@web/auth/session";
-import { Button } from "@web/components/Button/Button";
 import { CenteredPage } from "@web/components/Layout/CenteredPage";
 import { PageTitle } from "@web/components/Layout/PageTitle";
 import { DefaultLoading } from "@web/components/Suspense/DefaultLoading";

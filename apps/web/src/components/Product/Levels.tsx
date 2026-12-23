@@ -1,6 +1,5 @@
 import type { Nutrient, ProductResponse } from "@indifit/contracts";
-import { Badge } from "@web/components/Status/Badge";
-import { amountOf, formatNumber, label, type Tone } from "@web/products/format";
+import { amountOf, Badge, formatNumber, label, type Tone } from "@indifit/ui";
 import path from "@web/routes/path";
 import { Link } from "react-router-dom";
 

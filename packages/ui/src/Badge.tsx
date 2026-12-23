@@ -1,4 +1,4 @@
-import type { Mark, Tone } from "@web/products/format";
+import type { Mark, Tone } from "@ui/format";
 
 const TONE: Record<Tone, string> = {
   fail: "bg-fail-soft text-fail",

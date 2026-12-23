@@ -1,6 +1,5 @@
+import { Button, formatNumber } from "@indifit/ui";
 import { PAGE_SIZE } from "@web/api/routes/catalog";
-import { Button } from "@web/components/Button/Button";
-import { formatNumber } from "@web/products/format";
 
 /** The server refuses to skip more entries. */
 const OFFSET_MAX = 10_000;

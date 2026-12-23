@@ -1,6 +1,6 @@
 # Requirement Coverage
 
-Where each part of the [requirements](./requirements.md) stands. "Web" means that a person can do it in the web app. "Server" means that the API does it and a client can use it.
+Where each part of the [requirements](./requirements.md) stands. "Web" means that a person can do it in the web app. "Extension" means the [extension](../../apps/extension/README.md) for Chrome and Firefox.
 
 | Requirement | State | Where |
 | --- | --- | --- |
@@ -12,8 +12,8 @@ Where each part of the [requirements](./requirements.md) stands. "Web" means tha
 | News and independent tests with the original link, passes and failures | Web | [#6](https://github.com/atb00ker/indifit/issues/6) |
 | No report is not a pass | Web | A product without a test is `untested` |
 | Links to shops | Web | [#6](https://github.com/atb00ker/indifit/issues/6): Amazon.in, BigBasket, Blinkit, Flipkart, JioMart, Zepto |
-| Recognize the product of a shop page, and label an uncertain match | Server | [#9](https://github.com/atb00ker/indifit/issues/9) needs the extension itself |
-| Popover on a shop page only when there is news | Open | [#9](https://github.com/atb00ker/indifit/issues/9) |
+| Recognize the product of a shop page, and label an uncertain match | Extension | [ADR-009](../adr/009-shop-extension.md) |
+| Popover on a shop page only when there is news | Extension | Only for a confirmed product with a current report or news item |
 | Search on the web | Web | [#8](https://github.com/atb00ker/indifit/issues/8) |
 | Search on Android | Open | [#10](https://github.com/atb00ker/indifit/issues/10) |
 | Search on iOS | Waits for the owner | [#11](https://github.com/atb00ker/indifit/issues/11) |
@@ -23,4 +23,4 @@ Where each part of the [requirements](./requirements.md) stands. "Web" means tha
 | Conflicting sources, changed recipes and corrections | Web | [ADR-007](../adr/007-reviewed-contributions.md) |
 | MIT license | Done | [License](../../LICENSE) |
 
-The first check of "What to validate" (find a product, read its nutrients and a source-linked test) and the last one (a submission stays unpublished until approved) run in the [API tests](../../apps/api/src/routes/tests.rs). The shopping page needs [#9](https://github.com/atb00ker/indifit/issues/9).
+The first check of "What to validate" (find a product, read its nutrients and a source-linked test) and the last one (a submission stays unpublished until approved) run in the [API tests](../../apps/api/src/routes/tests.rs). A shopping page was tried in Chromium with sample pages. Nobody has tried the extension in the real shops or in Firefox yet.

@@ -1,7 +1,7 @@
+import { Logo } from "@indifit/ui";
 import { fromHere } from "@web/auth/guards";
 import { isAdministrator, isModerator, useSession, useSignOut, useUser } from "@web/auth/session";
-import { ButtonLink } from "@web/components/Button/Button";
-import { Logo } from "@web/components/Layout/Logo";
+import { ButtonLink } from "@web/components/Button/ButtonLink";
 import { Menu } from "@web/components/Menu/Menu";
 import path, { addProductPath } from "@web/routes/path";
 import { LuPlus } from "react-icons/lu";
