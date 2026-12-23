@@ -16,7 +16,6 @@ Where each part of the [requirements](./requirements.md) stands. "Web" means tha
 | Popover on a shop page only when there is news | Extension | Only for a confirmed product with a current report or news item |
 | Search on the web | Web | [#8](https://github.com/atb00ker/indifit/issues/8) |
 | Search on Android | Android | [ADR-010](../adr/010-android-app.md) |
-| Search on iOS | Waits for the owner | [#11](https://github.com/atb00ker/indifit/issues/11) |
 | Seed from open data | Done | [Data sources](../data-sources.md) |
 | People submit items, photos, nutrition facts and reports | Web | [#7](https://github.com/atb00ker/indifit/issues/7) |
 | Review before publication, trusted contributors by their history | Web | [ADR-007](../adr/007-reviewed-contributions.md) |
