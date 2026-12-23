@@ -1,8 +1,7 @@
+import { Badge, Button } from "@indifit/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { errorMessage } from "@web/api/client";
 import { contributorsQuery, setTrust } from "@web/api/routes/review";
-import { Button } from "@web/components/Button/Button";
-import { Badge } from "@web/components/Status/Badge";
 import { Loaded } from "@web/components/Status/Loaded";
 import { Alert, Empty } from "@web/components/Status/Notice";
 import { Pages } from "@web/components/Status/Pages";

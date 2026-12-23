@@ -1,6 +1,6 @@
 import type { Evidence } from "@indifit/contracts";
+import { age, evidenceMarks, formatAmount, label, reportMark } from "@indifit/ui";
 import { expect, test } from "@rstest/core";
-import { age, evidenceMarks, formatAmount, label, reportMark } from "@web/products/format";
 
 const NONE = { positive: 0, negative: 0, mixed: 0, neutral: 0 };
 

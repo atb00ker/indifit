@@ -1,7 +1,7 @@
+import { Button } from "@indifit/ui";
 import { useMutation } from "@tanstack/react-query";
 import { errorMessage } from "@web/api/client";
 import { uploadPhoto } from "@web/api/routes/contributions";
-import { Button } from "@web/components/Button/Button";
 import { PreviewPhoto } from "@web/components/Product/Photo";
 import { Alert } from "@web/components/Status/Notice";
 import { fitPhoto } from "@web/products/photo";

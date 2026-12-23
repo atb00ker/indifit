@@ -1,4 +1,5 @@
 import { newPasswordSchema } from "@indifit/contracts";
+import { Badge, Button, formatDay, TextField } from "@indifit/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, errorMessage } from "@web/api/client";
 import {
@@ -10,14 +11,10 @@ import {
 } from "@web/api/routes/accounts";
 import { changePassword } from "@web/api/routes/password";
 import { useSignOut, useUpdateUser, useUser } from "@web/auth/session";
-import { Button } from "@web/components/Button/Button";
 import { Choice } from "@web/components/Form/Choice";
-import { TextField } from "@web/components/Form/Field";
 import { PageTitle } from "@web/components/Layout/PageTitle";
-import { Badge } from "@web/components/Status/Badge";
 import { Loaded } from "@web/components/Status/Loaded";
 import { Alert } from "@web/components/Status/Notice";
-import { formatDay } from "@web/products/format";
 import { applyTheme, readTheme } from "@web/theme";
 import { type FormEvent, type ReactNode, useState } from "react";
 

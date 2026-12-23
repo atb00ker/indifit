@@ -1,12 +1,11 @@
 import type { OidcProviderResponse } from "@indifit/contracts";
+import { Button, TextField } from "@indifit/ui";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { errorMessage } from "@web/api/client";
 import { setupQuery } from "@web/api/routes/accounts";
 import { signIn } from "@web/api/routes/password";
 import { startOidc } from "@web/auth/oidc";
 import { useSession } from "@web/auth/session";
-import { Button } from "@web/components/Button/Button";
-import { TextField } from "@web/components/Form/Field";
 import { Loaded } from "@web/components/Status/Loaded";
 import { Alert } from "@web/components/Status/Notice";
 import { AuthPage, useFinish, useFrom } from "@web/routes/auth/frame";

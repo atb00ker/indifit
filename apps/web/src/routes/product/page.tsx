@@ -1,4 +1,14 @@
 import type { ProductResponse, Report, Submission } from "@indifit/contracts";
+import {
+  Badges,
+  Button,
+  evidenceMarks,
+  formatDay,
+  label,
+  NutritionLabel,
+  plural,
+  SourceLink,
+} from "@indifit/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { isMissing } from "@web/api/client";
 import { nutrientsQuery, productQuery, productsQuery } from "@web/api/routes/catalog";
@@ -6,7 +16,6 @@ import { mineQuery } from "@web/api/routes/contributions";
 import { hideProduct, outdateReport, removeListing, retractReport } from "@web/api/routes/review";
 import { fromHere } from "@web/auth/guards";
 import { isModerator, useUser } from "@web/auth/session";
-import { Button } from "@web/components/Button/Button";
 import { LineDialog } from "@web/components/Contribute/LineDialog";
 import { ProductDialog } from "@web/components/Contribute/ProductDialog";
 import { ReportDialog } from "@web/components/Contribute/ReportDialog";
@@ -15,14 +24,11 @@ import { ReasonDialog } from "@web/components/Dialog/ReasonDialog";
 import { PageTitle } from "@web/components/Layout/PageTitle";
 import { Menu } from "@web/components/Menu/Menu";
 import { Levels } from "@web/components/Product/Levels";
-import { NutritionLabel } from "@web/components/Product/NutritionLabel";
 import { Photo } from "@web/components/Product/Photo";
-import { ReportCard, SourceLink } from "@web/components/Product/ReportCard";
-import { Badges } from "@web/components/Status/Badge";
+import { ReportCard } from "@web/components/Product/ReportCard";
 import { Loaded } from "@web/components/Status/Loaded";
 import { WaitNotice } from "@web/components/Status/Notice";
 import { DefaultLoading } from "@web/components/Suspense/DefaultLoading";
-import { evidenceMarks, formatDay, label, plural } from "@web/products/format";
 import { splitIngredients } from "@web/products/ingredients";
 import NotFoundPage from "@web/routes/not-found/page";
 import path, { historyPath, productPath } from "@web/routes/path";

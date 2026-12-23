@@ -1,9 +1,8 @@
 import { newPasswordSchema } from "@indifit/contracts";
+import { Button, TextField } from "@indifit/ui";
 import { useMutation } from "@tanstack/react-query";
 import { errorMessage } from "@web/api/client";
 import { enroll } from "@web/api/routes/password";
-import { Button } from "@web/components/Button/Button";
-import { TextField } from "@web/components/Form/Field";
 import { Alert } from "@web/components/Status/Notice";
 import { AuthPage, useFinish } from "@web/routes/auth/frame";
 import path from "@web/routes/path";

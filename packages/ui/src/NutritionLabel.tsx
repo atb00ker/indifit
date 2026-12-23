@@ -1,5 +1,5 @@
 import type { DailyShare, Guidance, Nutrient, Nutrition } from "@indifit/contracts";
-import { formatAmount, formatNumber, label } from "@web/products/format";
+import { formatAmount, formatNumber, label } from "@ui/format";
 
 /** Shown even when the amount is unknown, because every label should have them. */
 const EXPECTED = new Set([
@@ -25,7 +25,8 @@ const PARTS = new Set([
 type NutritionLabelProps = {
   nutrition: Nutrition;
   serving: number | null;
-  shares: Guidance["dailyShares"];
+  /** Leave them out where there is no room for another column. */
+  shares?: Guidance["dailyShares"];
   nutrients: Nutrient[];
 };
 
@@ -34,9 +35,10 @@ type RowProps = {
   amount: number | undefined;
   serving: number | null;
   share: DailyShare | undefined;
+  hasShares: boolean;
 };
 
-function Row({ nutrient: { nutrient, unit }, amount, serving, share }: RowProps) {
+function Row({ nutrient: { nutrient, unit }, amount, serving, share, hasShares }: RowProps) {
   const percent = serving === null ? share?.percent : share?.servingPercent;
   const part = PARTS.has(nutrient);
   const cell = `py-1.5 pl-2 text-right whitespace-nowrap tabular-nums ${amount === undefined ? "font-normal text-muted" : ""}`;
@@ -48,7 +50,9 @@ function Row({ nutrient: { nutrient, unit }, amount, serving, share }: RowProps)
       </th>
       <td className={cell}>{formatAmount(amount, unit)}</td>
       {serving === null ? null : <td className={cell}>{formatAmount(served, unit)}</td>}
-      <td className={cell}>{typeof percent === "number" ? `${formatNumber(percent)}%` : ""}</td>
+      {hasShares ? (
+        <td className={cell}>{typeof percent === "number" ? `${formatNumber(percent)}%` : ""}</td>
+      ) : null}
     </tr>
   );
 }
@@ -68,7 +72,8 @@ export function NutritionLabel({ nutrition, serving, shares, nutrients }: Nutrit
       nutrient={nutrient}
       amount={amounts[nutrient.nutrient]}
       serving={serving}
-      share={shares.find((entry) => entry.nutrient === nutrient.nutrient)}
+      hasShares={shares !== undefined}
+      share={shares?.find((entry) => entry.nutrient === nutrient.nutrient)}
     />
   );
 
@@ -88,11 +93,13 @@ export function NutritionLabel({ nutrition, serving, shares, nutrients }: Nutrit
           </span>
         </th>
       )}
-      <th scope="col" className="py-1.5 pl-2 text-right font-semibold">
-        <abbr title="Share of a day's reference for an average adult" className="no-underline">
-          % Of Day
-        </abbr>
-      </th>
+      {shares ? (
+        <th scope="col" className="py-1.5 pl-2 text-right font-semibold">
+          <abbr title="Share of a day's reference for an average adult" className="no-underline">
+            % Of Day
+          </abbr>
+        </th>
+      ) : null}
     </tr>
   );
 

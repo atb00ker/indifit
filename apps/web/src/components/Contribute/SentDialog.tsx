@@ -1,5 +1,6 @@
 import type { Submission } from "@indifit/contracts";
-import { Button, ButtonLink } from "@web/components/Button/Button";
+import { Button } from "@indifit/ui";
+import { ButtonLink } from "@web/components/Button/ButtonLink";
 import { Modal } from "@web/components/Dialog/Modal";
 import path from "@web/routes/path";
 

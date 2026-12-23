@@ -1,15 +1,13 @@
 import type { ProductResponse } from "@indifit/contracts";
+import { Badges, Button, evidenceMarks, TextField } from "@indifit/ui";
 import { useMutation } from "@tanstack/react-query";
 import { errorMessage } from "@web/api/client";
 import { findBarcode } from "@web/api/routes/catalog";
-import { Button, ButtonLink } from "@web/components/Button/Button";
-import { TextField } from "@web/components/Form/Field";
+import { ButtonLink } from "@web/components/Button/ButtonLink";
 import { PageTitle } from "@web/components/Layout/PageTitle";
 import { Photo } from "@web/components/Product/Photo";
-import { Badges } from "@web/components/Status/Badge";
 import { Alert } from "@web/components/Status/Notice";
 import { log } from "@web/logging";
-import { evidenceMarks } from "@web/products/format";
 import { addProductPath, productPath } from "@web/routes/path";
 import { type RefObject, useEffect, useRef, useState } from "react";
 import { LuImage } from "react-icons/lu";

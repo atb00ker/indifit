@@ -27,7 +27,7 @@ expect() {
   fi
 }
 
-mkdir -p apps/api apps/web/src packages/contracts
+mkdir -p apps/api apps/web/src apps/extension packages/contracts packages/ui
 touch README.md
 commit
 base=$(git rev-parse HEAD)
@@ -47,6 +47,9 @@ commit
 expect push HEAD "$full"
 expect push "$(git rev-parse HEAD^)" 'true true false false'
 git rm -q apps/web/src/page.tsx
+commit
+expect push "$(git rev-parse HEAD^)" 'false true false false'
+touch apps/extension/panel.tsx packages/ui/Badge.tsx
 commit
 expect push "$(git rev-parse HEAD^)" 'false true false false'
 touch packages/contracts/schema.rs

@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@contracts/*": ["../../packages/contracts/ts/*"],
+      "@extension/*": ["./src/*"],
+      "@ui/*": ["../../packages/ui/src/*"]
+    },
+    "lib": ["DOM", "DOM.Iterable", "ES2023"],
+    "jsx": "react-jsx",
+    "target": "ES2022",
+    "noEmit": true,
+    "skipLibCheck": true,
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "moduleDetection": "force",
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
+    "noUncheckedSideEffectImports": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "types": ["chrome", "node"]
+  },
+  "include": ["src", "test", "rsbuild.config.ts", "rstest.config.ts"]
+}

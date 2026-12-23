@@ -1,5 +1,5 @@
 import type { Nutrient, ProductDetails } from "@indifit/contracts";
-import { formatNumber, label } from "@web/products/format";
+import { formatNumber, label } from "@indifit/ui";
 
 /** The product form. Text stays as typed until it is sent. */
 export type Draft = {

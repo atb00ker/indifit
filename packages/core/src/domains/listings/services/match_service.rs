@@ -110,17 +110,33 @@ impl MatchService {
 
     /// Packaged products whose whole name and brand appear in the title.
     async fn candidates(&self, title: &str) -> DomainResult<Vec<Product>> {
+        let sizes = size_words(title);
         let title: BTreeSet<String> = words(title).collect();
         let mut found = self.products.titled(&title, TITLED_MAX).await?;
         found.sort_by_cached_key(|product| {
             let details = &product.details;
-            let size = words(details.quantity.as_deref().unwrap_or_default());
-            let same_size = size.filter(|word| title.contains(word)).count();
+            let same_size = size_words(details.quantity.as_deref().unwrap_or_default())
+                .intersection(&sizes)
+                .count();
             Reverse(details.title_words().len() + same_size)
         });
         found.truncate(CANDIDATES);
         Ok(found)
     }
+}
+
+/// The words of a pack size, however it is spaced: "600g" is "600 g".
+fn size_words(text: &str) -> BTreeSet<String> {
+    let mut spaced = String::with_capacity(text.len() + 4);
+    let mut after_digit = false;
+    for symbol in text.chars() {
+        if after_digit && symbol.is_alphabetic() {
+            spaced.push(' ');
+        }
+        after_digit = symbol.is_ascii_digit();
+        spaced.push(symbol);
+    }
+    words(&spaced).collect()
 }
 
 /// Whether the page's barcode is for another product than the linked one.
@@ -165,6 +181,20 @@ mod tests {
         let catalog = MemoryCatalog::with([product(noodles(None))]);
         let found = find(catalog, "Maggi Atta Noodles", None).await;
         assert_eq!(found.confidence, Confidence::None);
+    }
+
+    #[tokio::test]
+    async fn puts_the_same_pack_size_first() {
+        let sized = |quantity: &str| {
+            product(Details {
+                quantity: Some(quantity.to_owned()),
+                ..noodles(None)
+            })
+        };
+        let catalog = MemoryCatalog::with([sized("70 g"), sized("280 g")]);
+        let found = find(catalog, "Maggi Masala Noodles 280g", None).await;
+        let first = &found.products[0].product.details;
+        assert_eq!(first.quantity.as_deref(), Some("280 g"));
     }
 
     #[tokio::test]

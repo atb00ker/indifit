@@ -1,9 +1,8 @@
 import type { ProductResponse, Submission } from "@indifit/contracts";
-import { Button } from "@web/components/Button/Button";
+import { Button, TextField } from "@indifit/ui";
 import { ChangeError, refusedField } from "@web/components/Contribute/ChangeError";
 import { PRODUCT_FIELDS, ProductForm } from "@web/components/Contribute/ProductForm";
 import { Modal } from "@web/components/Dialog/Modal";
-import { TextField } from "@web/components/Form/Field";
 import { useSubmitChange } from "@web/hooks/useSubmitChange";
 import { type Draft, EMPTY_DRAFT, type FormErrors, readDraft, toDraft } from "@web/products/draft";
 import { useId, useState } from "react";

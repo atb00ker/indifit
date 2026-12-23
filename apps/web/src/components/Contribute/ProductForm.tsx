@@ -1,12 +1,11 @@
 import type { Nutrient } from "@indifit/contracts";
+import { label, SelectField, TextArea, TextField } from "@indifit/ui";
 import { useQuery } from "@tanstack/react-query";
 import { categoriesQuery, nutrientsQuery } from "@web/api/routes/catalog";
 import { PhotoField } from "@web/components/Contribute/PhotoField";
 import { Choice } from "@web/components/Form/Choice";
-import { SelectField, TextArea, TextField } from "@web/components/Form/Field";
 import { Alert, WaitNotice } from "@web/components/Status/Notice";
 import type { Draft, FormErrors } from "@web/products/draft";
-import { label } from "@web/products/format";
 import path from "@web/routes/path";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";

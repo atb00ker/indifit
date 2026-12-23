@@ -1,1 +1,2 @@
-export const API_URL = import.meta.env.PUBLIC_API_URL ?? "http://localhost:3000";
+/** An address on the server. It serves the web app and the API together. */
+export const serverUrl = (path: string) => path;

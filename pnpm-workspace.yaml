@@ -1,6 +1,8 @@
 packages:
+  - apps/extension
   - apps/web
   - packages/contracts
+  - packages/ui
 
 catalog:
   "@biomejs/biome": 2.6.11

@@ -1,13 +1,12 @@
 import { newPasswordSchema } from "@indifit/contracts";
+import { Button, TextField } from "@indifit/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { errorMessage } from "@web/api/client";
 import { setupQuery } from "@web/api/routes/accounts";
 import { type NewAccount, register } from "@web/api/routes/password";
 import { claimSetup } from "@web/auth/oidc";
 import { useSession } from "@web/auth/session";
-import { Button } from "@web/components/Button/Button";
 import { refusedField } from "@web/components/Contribute/ChangeError";
-import { TextField } from "@web/components/Form/Field";
 import { Loaded } from "@web/components/Status/Loaded";
 import { Alert } from "@web/components/Status/Notice";
 import { AuthPage, useFinish, useFrom } from "@web/routes/auth/frame";

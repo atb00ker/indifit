@@ -15,9 +15,8 @@
     "test": "rstest run"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
-    "@fontsource-variable/archivo-narrow": "^5.3.1",
     "@indifit/contracts": "workspace:*",
+    "@indifit/ui": "workspace:*",
     "@serenity-kit/opaque": "^1.1.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@tanstack/react-query": "^5.108.7",

@@ -14,6 +14,7 @@ Start with the [DotMCP development working agreement](https://github.com/atb00ke
 | Domain features | [Add a domain](.claude/skills/add-domain/SKILL.md) in `packages/core`, implement ports in `packages/database` and wire services in `apps/api` |
 | Food data | [Data sources and licenses](docs/data-sources.md), [ADR-006](docs/adr/006-open-food-data.md) and readers in `packages/datasets` |
 | Evidence and moderation | [ADR-007](docs/adr/007-reviewed-contributions.md) and [nutrition guidance](docs/nutrition-guidance.md) |
+| Extension | [Guide](apps/extension/README.md) and [ADR-009](docs/adr/009-shop-extension.md). Shared look and components are in `packages/ui` |
 | HTTP and shared types | [API response patterns](.claude/skills/api-response-patterns/SKILL.md), [contract generation](docs/adr/004-contracts-and-type-sharing.md) and [Bruno tests](.claude/skills/bruno-tests/SKILL.md) |
 | Authentication | [RSAuth integration](.claude/rules/rsauth.md) in `packages/middleware` |
 | Database and runtime | [SQLx migrations](.claude/rules/migrations.md), [container deployment](docs/deployment-container.md) and [environment variables](docs/env.md) |
@@ -31,7 +32,7 @@ Select checks using [DotMCP's verification guidance](https://github.com/atb00ker
 | --- | --- |
 | Markdown, rules or skills | `pnpm check:markdown` and `pnpm exec markdownlint ".claude/**/*.md"` for hidden instructions. Verify changed links and examples. |
 | Rust | `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --all-features -- -D warnings`, `bash scripts/lint-rust-imports.sh`, `cargo test --workspace`, `pnpm boundaries` |
-| Web | `pnpm check:all`, `pnpm type-check`, `pnpm test`, `pnpm --filter @indifit/web build` |
+| Web | `pnpm check:all`, `pnpm type-check`, `pnpm test`, `pnpm --filter @indifit/web --filter @indifit/extension build` |
 | Contracts | `make contracts` regenerates `packages/contracts/ts/generated/`. Review new files, update the Zod validators and check API and web consumers. |
 | Database or API behavior | `bash scripts/with-env.sh apps/api/.env.local cargo test --workspace -- --ignored` runs PostgreSQL tests. `bash scripts/test-bruno.sh` runs API tests. Both create throwaway databases. |
 | Integrated workspace or dependency changes | `make check` formats files, runs lint, type checks, tests and boundaries. CI regenerates TypeScript bindings to check for drift. After a dependency change, `make audit` checks advisories, licenses and sources against [`deny.toml`](deny.toml); the Security workflow runs it too. |
@@ -44,6 +45,7 @@ After a Biome upgrade, run `pnpm biome migrate --write` if fields are deprecated
 
 - An unknown amount is `None`, never zero. A product without a test is `untested`, never passed.
 - An uncertain match is `possible`. Only a barcode or a reviewed link confirms one.
+- The extension sends only product pages of the supported shops, without tracking parts, to the server the person chose.
 - Add data only when its license allows it, and name the source.
 - Nothing a contributor sends is public before approval, except from trusted contributors and moderators.
 

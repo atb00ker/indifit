@@ -1,5 +1,5 @@
 import type { Submission } from "@indifit/contracts";
-import type { Mark } from "@web/products/format";
+import type { Mark } from "@indifit/ui";
 
 const TYPES: Record<Submission["change"]["type"], Mark> = {
   product: { text: "New Product", tone: "plain" },

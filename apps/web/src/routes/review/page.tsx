@@ -1,13 +1,12 @@
+import { age, Badge, plural } from "@indifit/ui";
 import { useQuery } from "@tanstack/react-query";
 import { queueQuery } from "@web/api/routes/review";
 import { Choice } from "@web/components/Form/Choice";
 import { PageTitle } from "@web/components/Layout/PageTitle";
-import { Badge } from "@web/components/Status/Badge";
 import { Loaded } from "@web/components/Status/Loaded";
 import { Empty } from "@web/components/Status/Notice";
 import { Pages } from "@web/components/Status/Pages";
 import { useFilters } from "@web/hooks/useFilters";
-import { age, plural } from "@web/products/format";
 import { subject, typeMark } from "@web/products/submission";
 import { Detail } from "@web/routes/review/detail";
 

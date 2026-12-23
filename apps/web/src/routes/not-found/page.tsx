@@ -1,5 +1,5 @@
 import notFoundIllustration from "@web/assets/images/page-not-found.svg";
-import { ButtonLink } from "@web/components/Button/Button";
+import { ButtonLink } from "@web/components/Button/ButtonLink";
 import { CenteredPage } from "@web/components/Layout/CenteredPage";
 import { PageTitle } from "@web/components/Layout/PageTitle";
 import path from "@web/routes/path";

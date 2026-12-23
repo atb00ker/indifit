@@ -19,11 +19,14 @@ export default defineConfig({
   output: { dataUriLimit: 0 },
   server: {
     port: 4000,
+    // The reverse proxy of a real server does the same.
+    proxy: { "/api": process.env.API_URL ?? "http://localhost:3000" },
   },
   resolve: {
     alias: {
       "@web": path.join(import.meta.dirname, "src"),
       "@contracts": path.join(import.meta.dirname, "../../packages/contracts/ts"),
+      "@ui": path.join(import.meta.dirname, "../../packages/ui/src"),
     },
   },
 });

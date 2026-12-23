@@ -1,14 +1,12 @@
+import { Badge, reportMark, reportOrigin, SourceLink } from "@indifit/ui";
 import { useQuery } from "@tanstack/react-query";
 import { type ReportSearch, reportsQuery } from "@web/api/routes/catalog";
 import { Choice } from "@web/components/Form/Choice";
 import { PageTitle } from "@web/components/Layout/PageTitle";
-import { reportOrigin, SourceLink } from "@web/components/Product/ReportCard";
-import { Badge } from "@web/components/Status/Badge";
 import { Loaded } from "@web/components/Status/Loaded";
 import { Empty } from "@web/components/Status/Notice";
 import { Pages } from "@web/components/Status/Pages";
 import { useFilters } from "@web/hooks/useFilters";
-import { reportMark } from "@web/products/format";
 import { productPath } from "@web/routes/path";
 import { Link } from "react-router-dom";
 

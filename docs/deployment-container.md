@@ -1,6 +1,6 @@
 # Container Deployment
 
-The [API image](../apps/api/Dockerfile) runs a static Rust server as UID and GID `10001`. The `scratch` image contains only `/server` and a CA bundle. It needs PostgreSQL and an external reverse proxy for HTTPS. Serve the web bundle separately.
+The [API image](../apps/api/Dockerfile) runs a static Rust server as UID and GID `10001`. The `scratch` image contains only `/server` and a CA bundle. It needs PostgreSQL and an external reverse proxy for HTTPS. The proxy also serves the web bundle.
 
 ## Build and Run
 
@@ -64,7 +64,18 @@ On `SIGTERM` the server stops accepting connections, gives in-flight requests 8 
 
 ```bash
 pnpm install --frozen-lockfile
-PUBLIC_API_URL=https://api.example.com pnpm --filter @indifit/web build
+pnpm --filter @indifit/web build
 ```
 
-Serve `apps/web/dist` from a static host with a fallback to `index.html` for client-side routes. Add the web origin (`https://app.example.com`) to the API's `CORS_ALLOWED_ORIGINS`.
+Serve `apps/web/dist` and the API from [one address](./adr/008-one-address-for-every-client.md): the proxy forwards `/api` and `/health` to the API and answers everything else from the files, with a fallback to `index.html` for client-side routes. The web app, the extensions and the Android app all use this address. For example with nginx:
+
+```nginx
+location ~ ^/(api|health)(/|$) {
+    proxy_pass http://127.0.0.1:3000;
+}
+
+location / {
+    root /srv/indifit/web;
+    try_files $uri /index.html;
+}
+```

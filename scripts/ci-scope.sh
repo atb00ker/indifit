@@ -24,7 +24,7 @@ classify() (
       Cargo.lock|Cargo.toml|rust-toolchain.toml|.cargo/*|apps/api/Cargo.toml|packages/*/Cargo.toml)
         rust=true image=true
         [[ "$path" != packages/contracts/* ]] || web=true ;;
-      apps/web/*) web=true ;;
+      apps/web/*|apps/extension/*|packages/ui/*) web=true ;;
       apps/api/*|packages/core/*|packages/database/*|packages/datasets/*|packages/logger/*|packages/middleware/*)
         rust=true ;;
       rustfmt.toml) rust=true ;;

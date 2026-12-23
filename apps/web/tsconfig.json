@@ -2,6 +2,7 @@
   "compilerOptions": {
     "paths": {
       "@contracts/*": ["../../packages/contracts/ts/*"],
+      "@ui/*": ["../../packages/ui/src/*"],
       "@web/*": ["./src/*"]
     },
     "lib": ["DOM", "DOM.Iterable", "ES2023"],

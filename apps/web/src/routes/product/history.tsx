@@ -1,4 +1,5 @@
 import type { ProductDetails, ProductRevision } from "@indifit/contracts";
+import { formatDay } from "@indifit/ui";
 import { useQuery } from "@tanstack/react-query";
 import { isMissing } from "@web/api/client";
 import { nutrientsQuery, productQuery, revisionsQuery } from "@web/api/routes/catalog";
@@ -6,7 +7,6 @@ import { PageTitle } from "@web/components/Layout/PageTitle";
 import { Changes } from "@web/components/Product/Changes";
 import { Loaded } from "@web/components/Status/Loaded";
 import { Empty } from "@web/components/Status/Notice";
-import { formatDay } from "@web/products/format";
 import NotFoundPage from "@web/routes/not-found/page";
 import { productPath } from "@web/routes/path";
 import { Link, useParams } from "react-router-dom";

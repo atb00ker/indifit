@@ -5,7 +5,7 @@ import {
   retryAfterSecs,
 } from "@indifit/contracts";
 import { clearToken, getToken } from "@web/auth/token";
-import { API_URL } from "@web/config";
+import { serverUrl } from "@web/config";
 import { log } from "@web/logging";
 import type { z } from "zod";
 
@@ -49,7 +49,7 @@ function address(path: string, query: RequestOptions["query"]): string {
     if (value !== undefined && value !== "") params.set(name, String(value));
   }
   const text = params.toString();
-  return `${API_URL}${path}${text ? `?${text}` : ""}`;
+  return serverUrl(`${path}${text ? `?${text}` : ""}`);
 }
 
 function prepare(options: RequestOptions, token: string | null): RequestInit {

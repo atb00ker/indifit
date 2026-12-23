@@ -1,4 +1,4 @@
-import { Button } from "@web/components/Button/Button";
+import { Button } from "@indifit/ui";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { LuX } from "react-icons/lu";
 

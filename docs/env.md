@@ -1,11 +1,6 @@
 # Environment Variables
 
-`make setup` copies the samples when the targets are missing:
-
-| App | Sample | Target |
-| --- | --- | --- |
-| API | `apps/api/.env.sample` | `apps/api/.env.local` |
-| Web | `apps/web/.env.example` | `apps/web/.env.local` |
+`make setup` copies `apps/api/.env.sample` to `apps/api/.env.local` when that file is missing. The web app and the extension have no settings: the server gives both the web app and the API from [one address](./adr/008-one-address-for-every-client.md).
 
 Rust binaries read the process environment only. `scripts/with-env.sh <file> <command>` loads a file first (variables already set in the shell win), which is how `make dev`, `make migrate`, `make seed`, and the [Postgres tests](../CLAUDE.md#local-checks) use `apps/api/.env.local`.
 
@@ -59,10 +54,8 @@ rsauth reads the `AUTH_*` variables. Its [reference](https://github.com/atb00ker
 
 `GET` routes of the catalog, `POST /api/v1/listings/match`, `/`, `/health` and `/health/ready` need no account. In `local`, `/doc` and `/ui` are open too; elsewhere they do not exist ([OpenAPI](./openapi.md)).
 
-## Web (`apps/web/.env.local`)
+## Web
 
-| Variable | Required | Default | Description |
-| --- | --- | --- | --- |
-| `PUBLIC_API_URL` | No | `http://localhost:3000` | Base URL for API requests from the browser (inlined at build time) |
+The web dev server sends `/api` to `http://localhost:3000`, or to `API_URL` when it is set.
 
 With `oidc`, register `https://<web address>/auth/callback` at the provider as the redirect address of a public client with PKCE. The provider must allow requests from the web app's origin.
