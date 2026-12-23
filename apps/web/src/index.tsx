@@ -1,7 +1,9 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ApiError } from "@web/api/client";
 import { ErrorBoundary } from "@web/components/Error/ErrorBoundary";
+import { UpdateNotice } from "@web/components/UpdateNotice/UpdateNotice";
 import { isApp, readServer } from "@web/config";
+import { startPwa } from "@web/pwa/release";
 import { AppRouter } from "@web/routes";
 import ConnectPage from "@web/routes/connect/page";
 import React from "react";
@@ -26,8 +28,11 @@ if (container) {
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
           <ErrorBoundary>{isApp && !readServer() ? <ConnectPage /> : <AppRouter />}</ErrorBoundary>
+          <UpdateNotice />
         </BrowserRouter>
       </QueryClientProvider>
     </React.StrictMode>
   );
 }
+
+startPwa();

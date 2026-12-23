@@ -67,7 +67,7 @@ pnpm install --frozen-lockfile
 pnpm --filter @indifit/web build
 ```
 
-Serve `apps/web/dist` and the API from [one address](./adr/008-one-address-for-every-client.md): the proxy forwards `/api` and `/health` to the API and answers everything else from the files, with a fallback to `index.html` for client-side routes. The web app, the extensions and the Android app all use this address. For example with nginx:
+Serve `apps/web/dist` and the API from [one address](./adr/008-one-address-for-every-client.md): the proxy forwards `/api` and `/health` to the API and answers everything else from the files, with a fallback to `index.html` for client-side routes. [pwa.md](pwa.md#serving-it) has the headers that the installed web app needs. The web app, the extensions and the Android app all use this address. For example with nginx:
 
 ```nginx
 location ~ ^/(api|health)(/|$) {
