@@ -72,6 +72,7 @@ export type { TrustRequest } from "@contracts/generated/TrustRequest";
 
 export {
   authRoutes,
+  bindToServer,
   type EnrollmentResponse,
   enrollmentBodySchema,
   hasRole,

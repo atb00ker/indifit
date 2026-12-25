@@ -10,6 +10,7 @@ pub mod review;
 #[cfg(test)]
 mod tests;
 
+use axum::extract::DefaultBodyLimit;
 use indifit_contracts::ErrorResponse;
 use indifit_core::{DEFAULT_PAGE_SIZE, DomainResult, PaginationOptions};
 use rsauth::RsAuth;
@@ -39,12 +40,15 @@ pub struct ApiDoc;
 /// `/api/admin` are rsauth's. The services check the role of the caller.
 pub fn router(auth: &RsAuth) -> OpenApiRouter<AppState> {
     let signed = contributions::router()
-        .merge(photos::signed_router())
         .merge(review::router())
         .layer(auth.guard());
+    let uploads = photos::signed_router()
+        .layer(auth.guard())
+        .layer(DefaultBodyLimit::max(photos::UPLOAD_LIMIT));
     let api = catalog::router()
         .merge(photos::router())
         .merge(signed)
+        .merge(uploads)
         .merge(auth.router());
     // utoipa fills `info.license` from the workspace `license` in Cargo.toml.
     OpenApiRouter::with_openapi(ApiDoc::openapi())
