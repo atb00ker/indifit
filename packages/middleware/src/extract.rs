@@ -1,13 +1,44 @@
 //! Request extractors that fail with the shared error body instead of axum's plain text.
 
+use std::error::Error;
+
 use axum::body::Bytes;
+use axum::extract::rejection::JsonRejection;
 use axum::extract::{FromRequest, FromRequestParts, Path, Query, Request};
 use axum::http::StatusCode;
 use axum::http::request::Parts;
+use indifit_contracts::{
+    ApproveRequest, Change, MatchRequest, OutdateRequest, ReasonRequest, RejectRequest,
+    TrustRequest,
+};
 use indifit_core::DomainError;
 use serde::de::DeserializeOwned;
+use serde_path_to_error::Segment;
 
 use crate::error_handler::HttpError;
+
+/// Static top-level JSON field names that are safe to include in a validation error.
+pub trait JsonFields {
+    const FIELDS: &'static [&'static str];
+}
+
+macro_rules! json_fields {
+    ($($request:ty => [$($field:literal),+]),+ $(,)?) => {
+        $(impl JsonFields for $request {
+            const FIELDS: &'static [&'static str] = &[$($field),+];
+        })+
+    };
+}
+
+json_fields! {
+    ApproveRequest => ["note"],
+    Change => ["type", "details", "productId", "revision", "reason", "report", "url", "message"],
+    MatchRequest => ["url", "title", "barcode"],
+    OutdateRequest => ["reason"],
+    ReasonRequest => ["reason"],
+    RejectRequest => ["note"],
+    TrustRequest => ["trusted"],
+}
 
 /// JSON request body. Use instead of `axum::Json` in handlers so malformed bodies get a `400`
 /// with `code: VALIDATION_ERROR`, oversized bodies a `413`, and a missing content type a `415`.
@@ -17,16 +48,43 @@ pub struct JsonBody<T>(pub T);
 impl<S, T> FromRequest<S> for JsonBody<T>
 where
     S: Send + Sync,
-    T: DeserializeOwned,
+    T: DeserializeOwned + JsonFields,
 {
     type Rejection = HttpError;
 
     async fn from_request(request: Request, state: &S) -> Result<Self, Self::Rejection> {
         match axum::Json::<T>::from_request(request, state).await {
             Ok(axum::Json(value)) => Ok(Self(value)),
-            Err(rejection) => Err(reject(rejection.status(), rejection.body_text())),
+            Err(JsonRejection::JsonDataError(error)) => {
+                let mut validation = DomainError::validation(
+                    "Request body does not match the expected JSON fields.",
+                );
+                if let Some(field) = json_field::<T>(&error) {
+                    validation = validation.with_field(field);
+                }
+                Err(HttpError::Domain(validation))
+            }
+            Err(JsonRejection::JsonSyntaxError(_)) => Err(HttpError::Domain(
+                DomainError::validation("Request body contains malformed JSON."),
+            )),
+            Err(rejection) => Err(reject_body(rejection.status())),
         }
     }
+}
+
+fn json_field<T: JsonFields>(error: &dyn Error) -> Option<&'static str> {
+    let mut source = error.source();
+    while let Some(error) = source {
+        if let Some(error) = error.downcast_ref::<serde_path_to_error::Error<serde_json::Error>>() {
+            // Deeper paths can contain keys supplied by the caller, such as a nutrient name.
+            let Some(Segment::Map { key }) = error.path().iter().next() else {
+                return None;
+            };
+            return T::FIELDS.iter().copied().find(|field| field == key);
+        }
+        source = error.source();
+    }
+    None
 }
 
 /// The body as sent, for example an uploaded file. Use instead of `axum::body::Bytes` so an oversized
@@ -40,7 +98,7 @@ impl<S: Send + Sync> FromRequest<S> for RawBody {
     async fn from_request(request: Request, state: &S) -> Result<Self, Self::Rejection> {
         match Bytes::from_request(request, state).await {
             Ok(bytes) => Ok(Self(bytes)),
-            Err(rejection) => Err(reject(rejection.status(), rejection.body_text())),
+            Err(rejection) => Err(reject_body(rejection.status())),
         }
     }
 }
@@ -92,7 +150,7 @@ where
     }
 }
 
-fn reject(status: StatusCode, reason: String) -> HttpError {
+fn reject_body(status: StatusCode) -> HttpError {
     match status {
         StatusCode::PAYLOAD_TOO_LARGE => HttpError::status(
             StatusCode::PAYLOAD_TOO_LARGE,
@@ -104,7 +162,7 @@ fn reject(status: StatusCode, reason: String) -> HttpError {
             "Request body must be JSON (Content-Type: application/json).",
             "UNSUPPORTED_MEDIA_TYPE",
         ),
-        _ => HttpError::Domain(DomainError::validation(reason)),
+        _ => HttpError::Domain(DomainError::validation("Request body could not be read.")),
     }
 }
 
@@ -124,6 +182,8 @@ mod tests {
     struct Input {
         title: String,
     }
+
+    json_fields! { Input => ["title"] }
 
     async fn send(content_type: &str, body: &'static str) -> (StatusCode, serde_json::Value) {
         let app = Router::new().route(
@@ -240,6 +300,14 @@ mod tests {
         let (status, body) = send("application/json", "{}").await;
         assert_eq!(status, StatusCode::BAD_REQUEST);
         assert_eq!(body["code"], "VALIDATION_ERROR");
+    }
+
+    #[tokio::test]
+    async fn rejects_malformed_json_with_a_fixed_message() {
+        let (status, body) = send("application/json", r#"{"title": "unfinished"#).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST);
+        assert_eq!(body["code"], "VALIDATION_ERROR");
+        assert_eq!(body["error"], "Request body contains malformed JSON.");
     }
 
     #[tokio::test]

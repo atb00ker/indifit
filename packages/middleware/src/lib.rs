@@ -21,7 +21,7 @@ pub use crate::auth::Caller;
 pub use crate::cors::cors;
 pub use crate::deadline::{REQUEST_TIMEOUT, deadline};
 pub use crate::error_handler::{HttpError, method_not_allowed, not_found};
-pub use crate::extract::{JsonBody, PathParams, QueryParams, RawBody};
+pub use crate::extract::{JsonBody, JsonFields, PathParams, QueryParams, RawBody};
 pub use crate::headers::security_headers;
 pub use crate::panics::catch_panics;
 pub use crate::request_id::{REQUEST_ID_HEADER, request_id};
