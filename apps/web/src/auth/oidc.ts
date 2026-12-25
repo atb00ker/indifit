@@ -2,6 +2,7 @@
 // integration guide of RSAuth, section 12.
 
 import {
+  bindToServer,
   type OidcProviderResponse,
   oidcSessionRequestSchema,
   type SignInResponse,
@@ -9,11 +10,17 @@ import {
 } from "@indifit/contracts";
 import { ApiError, apiFetch, apiRequest } from "@web/api/client";
 import API from "@web/api/endpoints";
+import { publicUrl } from "@web/config";
 import path from "@web/routes/path";
 import { z } from "zod";
 
 const FLOW_KEY = "indifit.oidc";
-const discoverySchema = z.object({ authorization_endpoint: z.url(), token_endpoint: z.url() });
+const discoverySchema = z.object({
+  issuer: z.string(),
+  authorization_endpoint: z.url(),
+  token_endpoint: z.url(),
+  authorization_response_iss_parameter_supported: z.boolean().optional(),
+});
 const flowSchema = z.object({
   state: z.string(),
   nonce: z.string(),
@@ -64,7 +71,7 @@ export async function startOidc(provider: OidcProviderResponse, from: string): P
     redirect_uri: redirectUri(),
     scope: "openid profile email",
     state: flow.state,
-    nonce: flow.nonce,
+    nonce: await bindToServer(publicUrl("/"), flow.nonce),
     code_challenge: encode(new Uint8Array(digest)),
     code_challenge_method: "S256",
   })) {
@@ -84,9 +91,18 @@ export async function finishOidc(
   if (!flow || answer.get("state") !== flow.state) {
     throw failed("This sign-in is not valid any more. Start again.");
   }
+  const {
+    issuer,
+    token_endpoint: endpoint,
+    authorization_response_iss_parameter_supported: named,
+  } = await discover(provider);
+  // A provider that names itself in its answer is the one the person was sent to (RFC 9207).
+  const iss = answer.get("iss");
+  if (iss === null ? named : iss !== issuer) {
+    throw failed("This sign-in is not valid any more. Start again.");
+  }
   const code = answer.get("code");
   if (!code) throw failed(`${provider.name} did not sign you in.`);
-  const { token_endpoint: endpoint } = await discover(provider);
   const tokens = await ask(provider, endpoint, z.object({ id_token: z.string() }), {
     method: "POST",
     body: new URLSearchParams({

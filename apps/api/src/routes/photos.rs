@@ -1,7 +1,7 @@
 //! Product photos: public ones, uploads, and previews of photos that wait for review.
 
 use axum::Json;
-use axum::extract::{DefaultBodyLimit, State};
+use axum::extract::State;
 use axum::http::{HeaderName, StatusCode, header};
 use indifit_contracts::{DetailsResponse, ErrorResponse, PhotoResponse};
 use indifit_middleware::{Caller, HttpError, PathParams, RawBody};
@@ -11,7 +11,7 @@ use uuid::Uuid;
 
 use crate::config::AppState;
 
-const UPLOAD_LIMIT: usize = 8 * 1024 * 1024;
+pub const UPLOAD_LIMIT: usize = 8 * 1024 * 1024;
 
 type Photo = ([(HeaderName, &'static str); 2], Vec<u8>);
 
@@ -19,11 +19,10 @@ pub fn router() -> OpenApiRouter<AppState> {
     OpenApiRouter::new().routes(routes!(show_photo))
 }
 
-/// Mounted behind the guard.
+/// Mounted behind the guard, with [`UPLOAD_LIMIT`] outside it: the guard reads the body.
 pub fn signed_router() -> OpenApiRouter<AppState> {
     OpenApiRouter::new()
         .routes(routes!(upload_photo))
-        .layer(DefaultBodyLimit::max(UPLOAD_LIMIT))
         .routes(routes!(preview_photo))
 }
 

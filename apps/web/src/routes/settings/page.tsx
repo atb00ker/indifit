@@ -89,7 +89,7 @@ function Password() {
   const [problem, setProblem] = useState<string>();
   const change = useMutation({
     mutationFn: (values: { current: string; next: string }) =>
-      changePassword(values.current, values.next),
+      changePassword(user?.username ?? "", values.current, values.next),
     onSuccess: () => client.invalidateQueries({ queryKey: sessionsQuery.queryKey }),
   });
   const wrong = change.error instanceof ApiError && change.error.field === "current";

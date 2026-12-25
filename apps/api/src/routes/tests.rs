@@ -145,9 +145,12 @@ async fn publishes_reviewed_contributions(pool: PgPool) {
     RgbImage::new(40, 30)
         .write_to(&mut picture, ImageFormat::Png)
         .expect("encoded");
+    let mut picture = picture.into_inner();
+    // Larger than the 2 MB that the guard reads by default.
+    picture.resize(3 * 1024 * 1024, 0);
     let upload = Request::post("/api/v1/photos")
         .header("authorization", format!("Bearer {}", person.token))
-        .body(Body::from(picture.into_inner()))
+        .body(Body::from(picture))
         .expect("request");
     let uploaded = send(api.app.clone(), upload).await;
     assert_eq!(uploaded.status, StatusCode::CREATED, "{}", uploaded.body);

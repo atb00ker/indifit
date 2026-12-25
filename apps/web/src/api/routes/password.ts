@@ -2,6 +2,7 @@
 // protocol. See the integration guide of RSAuth, section 16.
 
 import {
+  bindToServer,
   opaqueEnrollStartBodySchema,
   opaqueLoginStartBodySchema,
   opaquePasswordStartBodySchema,
@@ -11,11 +12,16 @@ import {
 } from "@indifit/contracts";
 import { ApiError, apiFetch, apiRequest } from "@web/api/client";
 import API from "@web/api/endpoints";
+import { readDevice, saveDevice } from "@web/auth/device";
 import { type Opaque, withOpaque } from "@web/auth/opaque/client";
+import { publicUrl } from "@web/config";
 import { log } from "@web/logging";
 
 const { auth, routes } = API;
 const POST = { method: "POST" } as const;
+
+/** Shows the server that the password was proven to it, so no other server can pass it on. */
+const proveTo = (sessionKey: string) => bindToServer(publicUrl("/"), sessionKey);
 
 /** Makes the server's record of a new password around its answer from `start`. */
 async function newRecord<T extends { registrationResponse: string }>(
@@ -58,7 +64,7 @@ export function signIn(username: string, password: string): Promise<SignInRespon
     const { clientLoginState, startLoginRequest } = await opaque("startLogin", { password });
     const started = await apiFetch(auth(routes.opaqueLoginStart), opaqueLoginStartBodySchema, {
       ...POST,
-      body: { username, credentialRequest: startLoginRequest },
+      body: { username, credentialRequest: startLoginRequest, device: readDevice(username) },
     });
     const proof = await opaque("finishLogin", {
       clientLoginState,
@@ -71,8 +77,13 @@ export function signIn(username: string, password: string): Promise<SignInRespon
     }
     const { data } = await apiFetch(auth(routes.opaqueLoginFinish), signInBodySchema, {
       ...POST,
-      body: { login: started.data.login, credentialFinalization: proof.finishLoginRequest },
+      body: {
+        login: started.data.login,
+        credentialFinalization: proof.finishLoginRequest,
+        serverProof: await proveTo(proof.sessionKey),
+      },
     });
+    if (data.device) saveDevice(username, data.device);
     if (data.rekey) {
       // The old record keeps working, and the next sign-in tries again.
       await renewRecord(opaque, password, data).catch(() => log("warn", "web.auth.rekey.failed"));
@@ -127,7 +138,7 @@ export async function enroll(enrollment: string, password: string): Promise<Sign
 }
 
 /** Changes the password. The server ends every other session of the account. */
-export function changePassword(current: string, next: string): Promise<void> {
+export function changePassword(username: string, current: string, next: string): Promise<void> {
   return withOpaque(async (opaque) => {
     const login = await opaque("startLogin", { password: current });
     const record = await opaque("startRegistration", { password: next });
@@ -139,6 +150,7 @@ export function changePassword(current: string, next: string): Promise<void> {
         body: {
           credentialRequest: login.startLoginRequest,
           registrationRequest: record.registrationRequest,
+          device: readDevice(username),
         },
       }
     );
@@ -158,6 +170,7 @@ export function changePassword(current: string, next: string): Promise<void> {
     const body = {
       change: data.change,
       credentialFinalization: proof.finishLoginRequest,
+      serverProof: await proveTo(proof.sessionKey),
       registrationRecord,
     };
     await apiRequest(auth(routes.opaquePasswordFinish), { ...POST, body });

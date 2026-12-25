@@ -42,6 +42,7 @@ pub fn config() -> AppConfig {
 
 pub fn auth_config(opaque_setup: &str) -> AuthConfig {
     AuthConfig::builder()
+        .public_url("https://indifit.example")
         .setup_token(SETUP_TOKEN)
         .opaque_setup(opaque_setup)
         .encryption(

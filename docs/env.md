@@ -14,6 +14,7 @@ Invalid or missing variables stop the process with a dotted key and every offend
 | `HOST` | No | `127.0.0.1` | Bind address (`0.0.0.0` in containers) |
 | `PORT` | No | `3000` | HTTP port |
 | `LOG_LEVEL` | No | `info` | `debug`, `info`, `warn`, or `error` |
+| `AUTH_PUBLIC_URL` | Yes | none | The address people open, such as `https://indifit.example`, without a path. `http://` works for localhost only. Every sign-in is made for it, so with another value nobody can sign in |
 | `AUTH_ENCRYPTION_KEY` | Yes | none | 32 random bytes in base64url (`openssl rand -base64 32 \| tr '+/' '-_'`). Encrypts names. Keep it as long as the database |
 | `AUTH_OPAQUE_SETUP` | With `password` | none | The server's secret for password sign-in, from rsauth's `opaque-setup` example. A new one invalidates every password |
 | `AUTH_SETUP_TOKEN` | No | generated and logged once | Whoever registers first with it becomes the administrator |
