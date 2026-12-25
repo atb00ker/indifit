@@ -1,4 +1,4 @@
-//! Registry of application tables and what the `readonly` role may read from them.
+//! Registry of application tables and what the reporting role may read from them.
 //!
 //! Register each table as domains are added so readonly grants stay in sync. `migrate` revokes
 //! `SELECT` on every table, then grants it back only for tables listed here.

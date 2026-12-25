@@ -11,7 +11,7 @@ use std::time::Duration;
 
 use indifit_core::Environment;
 
-use crate::operations::readonly::READONLY_ROLE;
+use crate::operations::readonly::valid_role_name;
 use crate::types::{DbConfig, DbSsl, ReadonlyConfig};
 
 pub const DB_POOL_MAX: u32 = 4;
@@ -179,28 +179,27 @@ impl DbConfig {
 }
 
 impl ReadonlyConfig {
-    /// Parses `DB_READONLY_USER` and `DB_READONLY_PASSWORD`. `None` when both are unset.
+    /// A password enables reporting access. The role defaults to `<DB_NAME>_readonly`.
     pub fn parse(env: &Env) -> Result<Option<Self>, EnvError> {
         let mut parser = EnvParser::new(env);
         let username = parser.optional("DB_READONLY_USER");
         let password = parser.optional("DB_READONLY_PASSWORD");
 
-        match (username, password) {
-            (None, None) => Ok(None),
-            (Some(username), Some(password)) if username == READONLY_ROLE => {
-                Ok(Some(Self { username, password }))
-            }
-            (username, password) => {
-                if username.as_deref() != Some(READONLY_ROLE) {
-                    parser.reject("DB_READONLY_USER");
-                }
-                if password.is_none() {
-                    parser.reject("DB_READONLY_PASSWORD");
-                }
-                parser.finish("database.env.readonly-invalid")?;
-                Ok(None)
-            }
+        if username.is_none() && password.is_none() {
+            return Ok(None);
         }
+        let username =
+            username.or_else(|| env.get("DB_NAME").map(|name| format!("{name}_readonly")));
+        if !username.as_deref().is_some_and(valid_role_name) {
+            parser.reject("DB_READONLY_USER");
+        }
+        if password.is_none() {
+            parser.reject("DB_READONLY_PASSWORD");
+        }
+        parser.finish("database.env.readonly-invalid")?;
+        Ok(username
+            .zip(password)
+            .map(|(username, password)| Self { username, password }))
     }
 }
 
@@ -288,25 +287,46 @@ mod tests {
     }
 
     #[test]
-    fn readonly_user_must_be_named_readonly() {
-        let error = ReadonlyConfig::parse(&Env::from([
-            ("DB_READONLY_USER", "reporting"),
+    fn readonly_defaults_to_a_database_specific_user() {
+        let config = ReadonlyConfig::parse(&Env::from([
+            ("DB_NAME", "indifit"),
             ("DB_READONLY_PASSWORD", "secret"),
         ]))
-        .expect_err("invalid");
-        assert_eq!(error.fields, vec!["DB_READONLY_USER"]);
+        .expect("valid")
+        .expect("enabled");
+        assert_eq!(config.username, "indifit_readonly");
     }
 
     #[test]
     fn readonly_parses_valid_credentials() {
         let config = ReadonlyConfig::parse(&Env::from([
-            ("DB_READONLY_USER", "readonly"),
+            ("DB_READONLY_USER", "reporting"),
             ("DB_READONLY_PASSWORD", "secret"),
         ]))
-        .expect("valid");
-        assert_eq!(
-            config.map(|readonly| readonly.password),
-            Some("secret".to_owned())
-        );
+        .expect("valid")
+        .expect("enabled");
+        assert_eq!(config.username, "reporting");
+        assert_eq!(config.password, "secret");
+    }
+
+    #[test]
+    fn readonly_rejects_invalid_or_incomplete_settings() {
+        for username in ["wrong-name", "pg_reserved", &"a".repeat(64)] {
+            let error = ReadonlyConfig::parse(&Env::from([
+                ("DB_READONLY_USER", username),
+                ("DB_READONLY_PASSWORD", "secret"),
+            ]))
+            .expect_err("invalid");
+            assert_eq!(error.fields, vec!["DB_READONLY_USER"]);
+        }
+        let error = ReadonlyConfig::parse(&Env::from([("DB_READONLY_USER", "reporting")]))
+            .expect_err("missing password");
+        assert_eq!(error.fields, vec!["DB_READONLY_PASSWORD"]);
+        let error = ReadonlyConfig::parse(&Env::from([
+            ("DB_NAME", "requires-a-role-override"),
+            ("DB_READONLY_PASSWORD", "secret"),
+        ]))
+        .expect_err("invalid default");
+        assert_eq!(error.fields, vec!["DB_READONLY_USER"]);
     }
 }
