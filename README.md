@@ -117,3 +117,5 @@ See [docs/env.md](./docs/env.md) for the full reference. `make setup` copies `ap
 ## License
 
 The code is under the [MIT License](./LICENSE). Food data and photos keep the licenses of their [sources](./docs/data-sources.md).
+
+See [BRANDING.md](BRANDING.md) for logo and icon reuse, including in forks.
