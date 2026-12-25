@@ -138,6 +138,7 @@ fn log(error: Option<&DomainError>, status: StatusCode, body: &ErrorResponse) {
         tracing::warn!(
             status = status_code,
             code,
+            field = body.field.as_deref(),
             reason = body.error,
             request_id,
             "middleware.error.client"
