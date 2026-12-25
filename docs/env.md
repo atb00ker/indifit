@@ -29,14 +29,14 @@ Invalid or missing variables stop the process with a dotted key and every offend
 | `DATABASE_URL` | Tests only | none | The [Postgres tests](../CLAUDE.md#local-checks) create throwaway databases on this server. The API does not read it |
 | `DB_SSL` | No | off for `local`, on elsewhere | `true` or `false`; overrides the default |
 | `DB_SSL_ROOT_CERT` | No | bundled Mozilla roots | PEM file with the CA that signed the server certificate (for example a cloud provider bundle) |
-| `DB_READONLY_USER` | No | none | Set to `readonly` for `make migrate` or `server migrate` to manage the role |
-| `DB_READONLY_PASSWORD` | No | none | Set together with `DB_READONLY_USER`. Omit both to skip role management |
+| `DB_READONLY_USER` | No | `<DB_NAME>_readonly` | Override the reporting role name. Use at most 63 ASCII letters, digits or underscores, starting with a letter or underscore. Names starting with `pg_` are reserved |
+| `DB_READONLY_PASSWORD` | No | none | Set on the manual migration command to enable reporting access. Omit both reporting settings to skip role management |
 
 With SSL on, connections use `verify-full`: the certificate must chain to a trusted root and match `DB_HOST`.
 
 ## Migrate and Seed Binaries
 
-The local `migrate` binary and `server migrate` apply migrations even when `AUTO_MIGRATE=false`. Only these manual commands use the optional `DB_READONLY_*` pair. Avoid passing those credentials to the running API.
+The local `migrate` binary and `server migrate` apply migrations even when `AUTO_MIGRATE=false`. Only these manual commands use `DB_READONLY_*`. See [reporting access](./deployment-container.md#reporting-access) before enabling it on an existing database.
 
 The manual commands and `seed` use the database connection settings above. Only `seed` reads `SEED_*` variables.
 

@@ -35,7 +35,17 @@ To use an API account without schema privileges, run a one-off command with sepa
 docker run --rm --read-only --env-file /etc/indifit/migrate.env indifit-api migrate
 ```
 
-This invokes `/server migrate` and exits. Supply the same database and environment settings as the API with a user allowed to apply SQL. Only set `DB_READONLY_USER` and `DB_READONLY_PASSWORD` on this command if you also want to manage the readonly role.
+This invokes `/server migrate` and exits. Supply the same database and environment settings as the API with a user allowed to apply SQL.
+
+## Reporting Access
+
+Set `DB_READONLY_PASSWORD` on the manual migration command to create or update the reporting login. Its name defaults to `<DB_NAME>_readonly`. Set `DB_READONLY_USER` to override it, including when a database name produces an invalid role name. PostgreSQL roles are shared across the server. Use a distinct role for each database.
+
+The command grants `CONNECT` to the migration account and the reporting role, then revokes `CONNECT` from `PUBLIC` on the target database. Existing explicit grants are preserved. If the API or another client uses a separate login, explicitly grant it `CONNECT` on this database before running the command. The migration account needs permission to manage the role and change the database grants.
+
+On a shared server, restrict `PUBLIC` connect on the other databases too, including maintenance databases as appropriate, or use database-specific `pg_hba.conf` rules to limit where reporting roles can log in. The manual command changes access only on its target database.
+
+If reporting clients use the old shared `readonly` login, switch them to the new role and verify they can connect. Have the database administrator revoke the old login's access to this database and clean up its grants after checking which other applications still use it.
 
 Set `AUTO_MIGRATE=false` in the API environment and grant the runtime user `SELECT` on `_sqlx_migrations` alongside its application permissions. This mode requires an exact match between successful migration records and the embedded versions and checksums. Missing history, a mismatch or a database failure stops startup before the server listens.
 
