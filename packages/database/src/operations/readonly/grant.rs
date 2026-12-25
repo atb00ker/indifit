@@ -1,6 +1,6 @@
 //! Creates a database-specific reporting role with `SELECT` on registered tables.
 
-use sqlx::AssertSqlSafe;
+use sqlx::{AssertSqlSafe, PgConnection};
 
 use crate::operations::describe::SCHEMA_TABLES;
 use crate::types::{DbPool, ReadonlyConfig};
@@ -39,6 +39,8 @@ pub enum GrantError {
     InvalidIdentifier,
     #[error("database.readonly.role-conflict")]
     RoleConflict,
+    #[error("database.readonly.connect-privileges")]
+    ConnectPrivileges,
     #[error("database.readonly.unknown-omitted-column")]
     UnknownOmittedColumn,
     #[error("database.readonly.no-selectable-columns")]
@@ -81,10 +83,8 @@ fn select_grant(
     ))
 }
 
-fn statements(role: &str, database: &str, table_grants: Vec<String>) -> Vec<String> {
+fn statements(role: &str, table_grants: Vec<String>) -> Vec<String> {
     let mut statements = vec![
-        format!("GRANT CONNECT ON DATABASE {database} TO CURRENT_USER, {role};"),
-        format!("REVOKE CONNECT ON DATABASE {database} FROM PUBLIC;"),
         format!("GRANT USAGE ON SCHEMA public TO {role};"),
         format!("REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM {role};"),
     ];
@@ -149,9 +149,7 @@ pub async fn grant(pool: &DbPool, config: &ReadonlyConfig) -> Result<(), GrantEr
         return Err(GrantError::RoleConflict);
     }
 
-    let database: String = sqlx::query_scalar("SELECT quote_ident(current_database())")
-        .fetch_one(&mut *transaction)
-        .await?;
+    restrict_database_connect(&mut transaction, &role, &config.username).await?;
     let mut table_grants = Vec::with_capacity(SCHEMA_TABLES.len());
     for table in SCHEMA_TABLES {
         let omitted: Vec<&str> = table
@@ -173,13 +171,50 @@ pub async fn grant(pool: &DbPool, config: &ReadonlyConfig) -> Result<(), GrantEr
         table_grants.push(select_grant(&role, table.name, &columns, &omitted)?);
     }
 
-    for statement in statements(&role, &database, table_grants) {
+    for statement in statements(&role, table_grants) {
         sqlx::raw_sql(AssertSqlSafe(statement))
             .execute(&mut *transaction)
             .await?;
     }
     transaction.commit().await?;
     Ok(())
+}
+
+async fn restrict_database_connect(
+    connection: &mut PgConnection,
+    quoted_role: &str,
+    role: &str,
+) -> Result<(), GrantError> {
+    let database: String = sqlx::query_scalar("SELECT quote_ident(current_database())")
+        .fetch_one(&mut *connection)
+        .await?;
+    sqlx::raw_sql(AssertSqlSafe(format!(
+        "GRANT CONNECT ON DATABASE {database} TO CURRENT_USER, {quoted_role}; \
+         REVOKE CONNECT ON DATABASE {database} FROM PUBLIC;"
+    )))
+    .execute(&mut *connection)
+    .await?;
+
+    // PostgreSQL may only warn when the migration account cannot change a grant.
+    let isolated = sqlx::query_scalar(
+        "SELECT has_database_privilege($1::name, current_database(), 'CONNECT')
+            AND NOT EXISTS (
+                SELECT FROM pg_catalog.pg_database AS database
+                CROSS JOIN LATERAL pg_catalog.aclexplode(
+                    coalesce(database.datacl, pg_catalog.acldefault('d', database.datdba))
+                ) AS privilege
+                WHERE database.datname = current_database()
+                  AND privilege.grantee = 0 AND privilege.privilege_type = 'CONNECT'
+            )",
+    )
+    .bind(role)
+    .fetch_one(connection)
+    .await?;
+    if isolated {
+        Ok(())
+    } else {
+        Err(GrantError::ConnectPrivileges)
+    }
 }
 
 pub(crate) fn valid_role_name(name: &str) -> bool {
@@ -216,7 +251,7 @@ mod tests {
     const ROLE: &str = "\"indifit_readonly\"";
 
     fn sql() -> String {
-        statements(ROLE, "\"indifit\"", Vec::new()).join("\n")
+        statements(ROLE, Vec::new()).join("\n")
     }
 
     fn names(columns: &[&str]) -> Vec<String> {
@@ -285,6 +320,20 @@ mod tests {
     ) -> Result<(), BoxError> {
         migrate::prepare(first, true).await?;
         migrate::prepare(second, true).await?;
+        let mut transaction = first.begin().await?;
+        let unprivileged_role = quote(&first_role.username)?;
+        sqlx::raw_sql(AssertSqlSafe(format!(
+            "CREATE ROLE {unprivileged_role}; SET LOCAL ROLE {unprivileged_role};"
+        )))
+        .execute(&mut *transaction)
+        .await?;
+        assert!(matches!(
+            restrict_database_connect(&mut transaction, &unprivileged_role, &first_role.username)
+                .await,
+            Err(GrantError::ConnectPrivileges)
+        ));
+        transaction.rollback().await?;
+
         grant(first, first_role).await?;
         grant(second, second_role).await?;
         grant(first, first_role).await?;
@@ -359,10 +408,6 @@ mod tests {
     #[test]
     fn includes_read_only_grants_and_session_limits() {
         let sql = sql();
-        assert!(sql.contains(
-            "GRANT CONNECT ON DATABASE \"indifit\" TO CURRENT_USER, \"indifit_readonly\""
-        ));
-        assert!(sql.contains("REVOKE CONNECT ON DATABASE \"indifit\" FROM PUBLIC"));
         assert!(
             sql.contains("REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM \"indifit_readonly\"")
         );
