@@ -1,4 +1,15 @@
-# Indifit
+<!-- markdownlint-disable MD033 MD041 -->
+
+<div align="center">
+
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo/svg/indifit-lockup-white.svg" />
+    <img src="docs/brand/logo/svg/indifit-lockup.svg" width="280" alt="Indifit" />
+  </picture>
+</h1>
+
+</div>
 
 Nutrition, ingredients and independent test results of food sold in India, easy to find before buying. The [requirements](./docs/product/requirements.md) describe the product, and [coverage](./docs/product/coverage.md) says what works today.
 

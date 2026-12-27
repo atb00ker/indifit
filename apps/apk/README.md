@@ -32,4 +32,4 @@ The APK is in `gen/android/app/build/outputs/apk/universal/release`. To reach a 
 
 Android refuses the version `0.0.0` of the other packages, so `tauri.conf.json` has its own.
 
-The icon is a placeholder. Replace `icons/icon.png` and run `pnpm --filter @indifit/apk tauri icon icons/icon.png`.
+The icon comes from the [brand kit](../../docs/brand/README.md): `icons/icon.png` is the square tile at 512 px, and the launcher icons in `gen/android` are copies of `docs/brand/icons/android`.

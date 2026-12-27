@@ -1,6 +1,6 @@
 # Branding
 
-This policy covers the original Indifit logo shown in [the web icon](apps/web/public/icon.svg) and [the UI logo](packages/ui/src/Logo.tsx), including copies used as app icons or favicons. Third-party artwork and fonts retain their own terms.
+This policy covers the original Indifit logo shown in [the brand kit](docs/brand/README.md), [the web icon](apps/web/public/icon.svg) and [the UI logo](packages/ui/src/Logo.tsx), including copies used as app icons or favicons. Third-party artwork and fonts retain their own terms.
 
 You may use, modify, and redistribute this artwork as part of this project or a fork, including in contributions and builds you share. When distributing a fork with the original branding, clearly identify it as unofficial and avoid implying endorsement. You may also show the original logo when referring to this project.
 
