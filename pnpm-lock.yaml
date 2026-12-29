@@ -198,8 +198,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/archivo-narrow':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.1
+        version: 6.0.1
       '@indifit/contracts':
         specifier: workspace:*
         version: link:../contracts
@@ -713,8 +713,8 @@ packages:
     resolution: {integrity: sha512-OEl393iCOoo/z8bMezRlJu+GlRGlsKbUAN7jKB6LhnKoqKve5DXRpalbItIIcwnCjs1k/FOPjFzcA6Qn+H+YbA==}
     engines: {node: '>=18.0.0', npm: '>=9.0.0'}
 
-  '@fontsource-variable/archivo-narrow@5.3.1':
-    resolution: {integrity: sha512-TYN9jwHUYCUPmRE4/f4fQojDL64ubBZZHg5/cxTuOlx3ad6rHVJ3ByXEvB1sznjP9Gib1RUu2hvaq6fS7SEkhg==}
+  '@fontsource-variable/archivo-narrow@6.0.1':
+    resolution: {integrity: sha512-Jsbps7vcKY3m5jxMSa7uO8aSEM0wqZg6cf9RuqPcEc167jENUu/lUCfSCsIE1I4+PKgSxg1KLHyDGlO6BGmtkA==}
 
   '@fontsource-variable/archivo@5.3.1':
     resolution: {integrity: sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==}
@@ -4078,7 +4078,7 @@ snapshots:
 
   '@faker-js/faker@9.9.0': {}
 
-  '@fontsource-variable/archivo-narrow@5.3.1': {}
+  '@fontsource-variable/archivo-narrow@6.0.1': {}
 
   '@fontsource-variable/archivo@5.3.1': {}
 
